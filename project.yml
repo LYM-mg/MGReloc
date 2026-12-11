@@ -98,7 +98,7 @@ targets:
     dependencies:
       - sdk: Security.framework
       - sdk: MapKit.framework
-      - sdk: CoreRelocation.framework
+      - sdk: Corelocation.framework
       - sdk: AVFoundation.framework
       - sdk: AVKit.framework
       - sdk: AppIntents.framework
