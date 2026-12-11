@@ -226,6 +226,8 @@ struct MapPickerView: View {
         }
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .toolbarBackground(.hidden, for: .tabBar)
+        .animation(.easeInOut(duration: 0.22), value: viewModel.injectionPhase)
+        .animation(.easeInOut(duration: 0.22), value: viewModel.snapshot.isRunning)
         .relocOnChange(of: searchText) { newValue in
             handleSearchTextChange(newValue)
         }

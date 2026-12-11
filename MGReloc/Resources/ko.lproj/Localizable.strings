@@ -112,7 +112,7 @@
 "map.button.start" = "위치 시작";
 
 "map.restore.banner.stale" = "외장 연결은 해제되었지만 iOS가 이전 위치를 캐시하고 있습니다(실내에서 흔함). 아래 버튼을 눌러 위치 서비스를 새로고침하면 즉시 실제 GPS로 복원됩니다.";
-"map.restore.banner.button" = "위치 서비스 원탭 새로고침 (실제 위치 복원)";
+"map.restore.banner.button" = "원탭 새로고침 (실제 GPS 복원)";
 "map.restore.banner.working" = "연결 해제 및 무효 NMEA 전송 완료. 실제 GPS 복원 중…";
 "map.restore.banner.refresh_now" = "지금 새로고침";
 
@@ -121,7 +121,7 @@
 "map.live.waiting_sub.detail" = "MFi 인증은 완료되었으나 시스템이 외장 GPS를 아직 구독하지 않았습니다. 아래 원탭 새로고침을 실행해 주세요.";
 "map.live.pending_lock.detail" = "NMEA 스트림이 연결되었으나 iOS가 기존 캐시 위치를 유지 중입니다. 아래 원탭 새로고침으로 강제 전환할 수 있습니다.";
 "map.live.pending_lock.distant_detail" = "목표가 실제 위치에서 15 km 이상 떨어져 iOS Wi-Fi/기지국 검증(CLNmeaScreener)에 의해 차단되었습니다. 아래 새로고침을 실행하세요. 에어플레인 모드 사용 시 '설정 → Wi-Fi'에서 Wi-Fi를 완전히 끄거나(제어 센터 해제는 스캔 유지) 프록시 규칙을 함께 사용하세요.";
-"map.live.refresh_button" = "위치 서비스 원탭 새로고침 (PiP 안내)";
+"map.live.refresh_button" = "원탭 새로고침 (PiP + 설정 안내)";
 "map.live.connecting" = "로컬 가상 액세서리 채널 생성 및 MFi 인증 중…";
 "map.live.waking_sub" = "인증 완료. 시스템 외장 GPS 구독 활성화 중…";
 "map.live.injecting" = "고속 NMEA 좌표 주입 중, 시스템 잠금 대기 중…";
@@ -319,6 +319,7 @@
 "pip.finish.restored.message" = "기기의 실제 GPS로 전환되었습니다.";
 "pip.finish.cancelled.headline" = "위치 새로고침 취소됨";
 "pip.finish.stopped.message" = "위치 세션이 중지되었습니다";
+"pip.settings_path_hint" = "경로: 설정 > 개인정보 보호 및 보안 > 위치 서비스";
 
 /* 오류 */
 "error.mfi_unavailable" = "내장 액세서리 인증 구성 요소를 사용할 수 없습니다. 앱을 다시 설치해 주세요.";
@@ -446,3 +447,31 @@
 "intent.start_coord.title" = "지정 좌표로 위치 시작";
 "intent.start_coord.desc" = "원하는 위도·경도(WGS-84 / GCJ-02 지원)로 가상 GPS를 시작합니다.";
 "Locate at (${latitude}, ${longitude})" = "좌표 (${latitude}, ${longitude})로 위치 설정";
+
+/* In-app Guide & FAQ */
+"faq.button" = "FAQ";
+"faq.title" = "자주 묻는 질문";
+"guide.button" = "가이드";
+"guide.title" = "사용 안내";
+"guide.subtitle" = "순서대로 따라 하며 위치를 새로 고치고 확인하세요.";
+"guide.step.accessibility" = "%d단계: %@";
+"guide.step.0.title" = "가이드 개요";
+"guide.step.0.detail" = "처음 사용하는 경우 안내를 꼼꼼히 확인하세요.";
+"guide.step.1.title" = "장소를 선택하고 시작";
+"guide.step.1.detail" = "지도에서 목적지를 선택한 다음 위치 시작을 탭하세요.";
+"guide.step.2.title" = "위치 서비스 끄기";
+"guide.step.2.detail" = "플로팅 안내에 따라 시스템 설정을 열고 위치 서비스를 잠시 끄세요.";
+"guide.step.3.title" = "카운트다운 기다리기";
+"guide.step.3.detail" = "플로팅 카운트다운이 끝날 때까지 위치 서비스를 끈 상태로 유지하세요.";
+"guide.step.4.title" = "위치 서비스 다시 켜기";
+"guide.step.4.detail" = "카운트다운이 끝나면 위치 서비스를 다시 켜세요.";
+"guide.step.5.title" = "적용 상태 확인";
+"guide.step.5.detail" = "MGReloc으로 돌아와 외부 위치가 적용되었다는 상태를 확인하세요.";
+"guide.step.6.title" = "다른 지도 앱에서 확인";
+"guide.step.6.detail" = "다른 지도 앱으로 전환하여 선택한 장소가 표시되는지 확인하세요.";
+"guide.step.7.title" = "위성 지도로 대조";
+"guide.step.7.detail" = "필요하면 위성 보기로 전환해 주변 도로와 건물을 대조하세요.";
+"guide.step.8.title" = "원거리 안내 확인";
+"guide.step.8.detail" = "원거리에서는 시스템 필터링이 결과에 영향을 줄 수 있습니다. FAQ와 앱 안내를 확인하세요.";
+"guide.step.9.title" = "설정 확인 후 종료";
+"guide.step.9.detail" = "정확한 위치가 켜져 있는지 확인하세요. 마치려면 중지 및 복원을 눌러 기기의 실제 위치로 돌아가세요.";

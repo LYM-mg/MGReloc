@@ -94,6 +94,7 @@ public final class AccessoryLocationSession {
     private var fastBurstUntil: TimeInterval = 0
     private var pendingKalmanReset = false
     private var burstMotionPacketsRemaining = 0
+    private var warmupFastFramesRemaining = 0
     private var pendingReconnectReason: String?
     private var fallbackRealLocation: TargetLocation?
     private var telemetrySynthesizer = NMEATelemetrySynthesizer()
@@ -276,6 +277,9 @@ public final class AccessoryLocationSession {
             pendingKalmanReset = true
             burstMotionPacketsRemaining = max(burstMotionPacketsRemaining, 2)
         }
+        // Keep the first few frames dense after hot-updating target coordinates to avoid
+        // visible empty-frame stalls while iOS switches over to the new point.
+        warmupFastFramesRemaining = max(warmupFastFramesRemaining, 10)
         fastBurstUntil = max(fastBurstUntil, Self.monotonicNow + burstSeconds)
         let sock = activeSocket
         stateLock.unlock()
@@ -394,14 +398,14 @@ public final class AccessoryLocationSession {
                     case .reconnectRequested(let reason, let count):
                         finalSnapshot.packetsAcknowledged = count
                         consecutiveFailures = 0
-                        reconnectDelay = 0.4
+                        reconnectDelay = 0.15
                         self.onReconnecting?()
                         self.emitEvent("virtual_accessory_reconnecting", details: ["reason": reason])
                     case .recoverableError(let message, let didSendPackets, let count):
                         finalSnapshot.packetsAcknowledged = count
                         if didSendPackets {
                             consecutiveFailures = 0
-                            reconnectDelay = 0.5
+                            reconnectDelay = 0.25
                         } else {
                             consecutiveFailures += 1
                             reconnectDelay = min(30.0, 0.5 * pow(2.0, Double(min(consecutiveFailures - 1, 6))))
@@ -506,6 +510,7 @@ public final class AccessoryLocationSession {
         cancelled = false
         pendingKalmanReset = false
         burstMotionPacketsRemaining = 0
+        warmupFastFramesRemaining = 0
         pendingReconnectReason = nil
         runGeneration &+= 1
         stateLock.unlock()
@@ -743,6 +748,9 @@ public final class AccessoryLocationSession {
                         burstMotionPacketsRemaining = 0
                         stateLock.unlock()
                         triggerFastBurst(seconds: 15.0)
+                        stateLock.lock()
+                        warmupFastFramesRemaining = max(warmupFastFramesRemaining, 12)
+                        stateLock.unlock()
                         snapshot.activeSentences = activeSentences.sorted()
                         onSnapshot(snapshot)
                         emitEvent("location_requested", details: [
@@ -802,7 +810,13 @@ public final class AccessoryLocationSession {
                     let due = activeSentences.sorted().filter { id in
                         let last = lastSent[id] ?? -.infinity
                         let minReq = minIntervals[id] ?? 0.25
-                        let required = burstActive ? max(0.25, minReq) : max(effectiveInterval, minReq)
+                        stateLock.lock()
+                        let warmupFrames = warmupFastFramesRemaining
+                        stateLock.unlock()
+                        let warmupRequired = max(0.20, minReq)
+                        let required = warmupFrames > 0
+                            ? warmupRequired
+                            : (burstActive ? max(0.25, minReq) : max(effectiveInterval, minReq))
                         return tickNow - last >= required
                     }
                     if !due.isEmpty {
@@ -832,9 +846,6 @@ public final class AccessoryLocationSession {
                             onJoystickProgress?(step.progress)
                         } else {
                             target = locationBox.get()
-                            if effectiveStationaryJitter {
-                                target = CoordinateTransform.applyMicroJitter(to: target)
-                            }
                         }
 
                         var frame = telemetrySynthesizer.synthesize(
@@ -866,6 +877,11 @@ public final class AccessoryLocationSession {
                         for id in due {
                             lastSent[id] = tickNow
                         }
+                        stateLock.lock()
+                        if warmupFastFramesRemaining > 0 {
+                            warmupFastFramesRemaining -= 1
+                        }
+                        stateLock.unlock()
                         let hadError = snapshot.lastError != nil
                         snapshot.packetsAcknowledged += 1
                         snapshot.lastError = nil

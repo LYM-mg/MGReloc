@@ -550,6 +550,20 @@ final class LocationRefreshPresenter: NSObject, ObservableObject {
                 ]
             )
         }
+
+        // Persistent system path hint to reduce user confusion when switching to Settings.
+        let footerHint = L10n.tr("pip.settings_path_hint") as NSString
+        let footerPara = NSMutableParagraphStyle()
+        footerPara.alignment = .center
+        footerPara.baseWritingDirection = writingDirection
+        footerHint.draw(
+            in: CGRect(x: 24, y: rect.height - 26, width: rect.width - 48, height: 18),
+            withAttributes: [
+                .font: UIFont.systemFont(ofSize: 13, weight: .semibold),
+                .foregroundColor: UIColor.white.withAlphaComponent(0.54),
+                .paragraphStyle: footerPara,
+            ]
+        )
     }
 
     private static func activeKeyWindow() -> UIWindow? {

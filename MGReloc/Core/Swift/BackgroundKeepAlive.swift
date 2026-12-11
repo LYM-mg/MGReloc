@@ -250,6 +250,13 @@ public final class BackgroundKeepAlive: NSObject, CLLocationManagerDelegate {
             invalidateBackgroundActivitySession()
             return
         }
+        // Guard: only hold CLBackgroundActivitySession when Always authorization is granted.
+        // This avoids flaky behavior when app transitions to background with When-In-Use only.
+        let auth = locationManager.authorizationStatus
+        guard auth == .authorizedAlways else {
+            invalidateBackgroundActivitySession()
+            return
+        }
         if #available(iOS 17.0, *), backgroundActivitySession == nil {
             backgroundActivitySession = CLBackgroundActivitySession()
         }
@@ -279,6 +286,12 @@ public final class BackgroundKeepAlive: NSObject, CLLocationManagerDelegate {
 
         guard status == .authorizedWhenInUse || status == .authorizedAlways else {
             return
+        }
+
+        // In background, When-In-Use cannot guarantee long-running keep-alive assertions.
+        // Keep updates alive while possible, but surface a diagnostic so UI can guide upgrade.
+        if UIApplication.shared.applicationState == .background && status != .authorizedAlways {
+            emitStatus("keepalive_always_permission_recommended")
         }
 
         startBackgroundActivitySessionIfAvailable()

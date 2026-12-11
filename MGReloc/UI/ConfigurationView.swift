@@ -372,6 +372,27 @@ struct ConfigurationView: View {
             }
             .navigationTitle(L10n.tr("settings.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    NavigationLink {
+                        FAQView()
+                    } label: {
+                        Label(L10n.tr("faq.button"), systemImage: "questionmark.circle")
+                            .labelStyle(.titleAndIcon)
+                    }
+                    .accessibilityLabel(L10n.tr("faq.button"))
+                }
+
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    NavigationLink {
+                        TutorialView()
+                    } label: {
+                        Label(L10n.tr("guide.button"), systemImage: "book.fill")
+                            .labelStyle(.titleAndIcon)
+                    }
+                    .accessibilityLabel(L10n.tr("guide.button"))
+                }
+            }
             .sheet(item: $sharedFileItem) { item in
                 ActivityShareSheet(url: item.url)
             }

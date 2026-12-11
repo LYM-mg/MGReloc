@@ -294,6 +294,7 @@ public final class MGRelocViewModel: ObservableObject {
     private var lastAccessoryReportedCoordinate: CLLocationCoordinate2D?
     private var lastAutoReconnectAt: TimeInterval = 0
     private let autoReconnectCooldownSeconds: TimeInterval = 90.0
+    private var didPlayLockConfirmedHaptic = false
     private var loggedReducedAccuracyForSession = false
     private var restoreTask: Task<Void, Never>?
     private var restoreNoticeTask: Task<Void, Never>?
@@ -2069,6 +2070,7 @@ public final class MGRelocViewModel: ObservableObject {
         pendingBackgroundSnapshot = nil
         loggedReducedAccuracyForSession = false
         cancelRestoreRecovery()
+        didPlayLockConfirmedHaptic = false
         injectionPhase = .connecting
         cancelTriggerTasks()
 
@@ -2131,6 +2133,7 @@ public final class MGRelocViewModel: ObservableObject {
                         }
                         self.isAccessoryLocationConfirmed = false
                         self.needsLocationServiceRefresh = false
+                        self.didPlayLockConfirmedHaptic = false
                         self.injectionPhase = .idle
                         if self.isLocationRefreshGuideActive {
                             self.isLocationRefreshGuideActive = false
@@ -2227,6 +2230,7 @@ public final class MGRelocViewModel: ObservableObject {
         consecutiveLockLossCount = 0
         resetDeadReckoningTracker()
         needsLocationServiceRefresh = false
+        didPlayLockConfirmedHaptic = false
         injectionPhase = .idle
         if isLocationRefreshGuideActive {
             isLocationRefreshGuideActive = false
@@ -2788,8 +2792,10 @@ public final class MGRelocViewModel: ObservableObject {
     }
 
     private func updateInjectionPhase() {
+        let previousPhase = injectionPhase
         guard snapshot.isRunning else {
             injectionPhase = .idle
+            didPlayLockConfirmedHaptic = false
             return
         }
         if isAccessoryLocationConfirmed {
@@ -2800,6 +2806,13 @@ public final class MGRelocViewModel: ObservableObject {
             injectionPhase = .waitingSubscription
         } else {
             injectionPhase = .connecting
+        }
+
+        if injectionPhase == .activeConfirmed,
+           previousPhase != .activeConfirmed,
+           !didPlayLockConfirmedHaptic {
+            didPlayLockConfirmedHaptic = true
+            MGRelocTheme.hapticSuccess()
         }
     }
 

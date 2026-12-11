@@ -112,7 +112,7 @@
 "map.button.start" = "開始定位";
 
 "map.restore.banner.stale" = "外設連線已中斷，但系統仍在快取上次定位（室內弱訊號常見）。點擊下方一鍵重新整理定位服務即可立即恢復真實位置。";
-"map.restore.banner.button" = "一鍵重新整理定位服務（恢復真實位置）";
+"map.restore.banner.button" = "一鍵重新整理（恢復真實 GPS）";
 "map.restore.banner.working" = "已傳送中斷與失效報文，正在喚醒本機真實 GPS 恢復定位…";
 "map.restore.banner.refresh_now" = "立即重新整理";
 
@@ -121,7 +121,7 @@
 "map.live.waiting_sub.detail" = "MFi 驗證已通過，但系統尚未訂閱外設 GPS。點擊下方一鍵重新整理（含懸浮倒數計時）即可喚醒訂閱。";
 "map.live.pending_lock.detail" = "NMEA 已連通，但系統仍在沿用本機快取定位。點擊下方一鍵重新整理（含懸浮倒數計時）即可強制切換。";
 "map.live.pending_lock.distant_detail" = "目標距真實位置 >915 km，已被系統 Wi-Fi / 基地台篩選（CLNmeaScreener）攔截。點擊下方一鍵重新整理；開啟飛航模式時請同時於系統「設定 → Wi-Fi」徹底關閉 Wi-Fi（控制中心僅中斷仍會掃描），或搭配防回彈規則使用。";
-"map.live.refresh_button" = "一鍵重新整理定位服務（浮窗指引）";
+"map.live.refresh_button" = "一鍵重新整理（浮窗 + 設定指引）";
 "map.live.connecting" = "正在建立本機外設通道並完成 MFi 驗證…";
 "map.live.waking_sub" = "驗證成功，正在自動喚醒系統外設 GPS 訂閱…";
 "map.live.injecting" = "正在高速注入 NMEA 座標，等待系統鎖定外設來源…";
@@ -319,6 +319,7 @@
 "pip.finish.restored.message" = "已切回本機真實 GPS，可切換至任意 App 使用";
 "pip.finish.cancelled.headline" = "定位重新整理已取消";
 "pip.finish.stopped.message" = "定位工作階段已停止";
+"pip.settings_path_hint" = "路徑：設定 > 隱私權與安全性 > 定位服務";
 
 /* 錯誤訊息 */
 "error.mfi_unavailable" = "內建配件驗證元件無法使用，請重新安裝應用程式。";
@@ -446,3 +447,31 @@
 "intent.start_coord.title" = "指定座標定位";
 "intent.start_coord.desc" = "依自訂經緯度（支援 WGS-84 與 GCJ-02）啟動虛擬外設定位，適合自動化與 NFC 連動。";
 "Locate at (${latitude}, ${longitude})" = "定位至座標 (${latitude}, ${longitude})";
+
+/* In-app Guide & FAQ */
+"faq.button" = "常見問題";
+"faq.title" = "常見問題";
+"guide.button" = "教學";
+"guide.title" = "使用教學";
+"guide.subtitle" = "依照步驟完成定位重新整理與確認。";
+"guide.step.accessibility" = "第 %d 步：%@";
+"guide.step.0.title" = "教學總覽";
+"guide.step.0.detail" = "新手請仔細查看教學。";
+"guide.step.1.title" = "選擇地點並開始";
+"guide.step.1.detail" = "在地圖上選擇目標地點，然後點選「開始定位」。";
+"guide.step.2.title" = "關閉定位服務";
+"guide.step.2.detail" = "依照浮窗指引開啟系統定位服務設定，暫時關閉「定位服務」。";
+"guide.step.3.title" = "等待倒數";
+"guide.step.3.detail" = "保持定位服務關閉，等待浮窗倒數結束；請勿提前重新開啟。";
+"guide.step.4.title" = "重新開啟定位服務";
+"guide.step.4.detail" = "倒數結束後，重新開啟系統定位服務。";
+"guide.step.5.title" = "確認定位已生效";
+"guide.step.5.detail" = "返回 MGReloc，等待頁面顯示外接定位已生效。";
+"guide.step.6.title" = "在其他地圖中確認";
+"guide.step.6.detail" = "切換至其他地圖 App，確認顯示位置與所選地點一致。";
+"guide.step.7.title" = "以衛星地圖核對";
+"guide.step.7.detail" = "可切換衛星圖層，核對位置與周邊道路、建築是否相符。";
+"guide.step.8.title" = "留意遠距離提示";
+"guide.step.8.detail" = "遠距離時系統篩選可能影響結果，請參考常見問題與 App 內提示。";
+"guide.step.9.title" = "檢查設定並結束";
+"guide.step.9.detail" = "確認已開啟「精確位置」；結束時點選「停止並恢復」以返回裝置的真實定位。";

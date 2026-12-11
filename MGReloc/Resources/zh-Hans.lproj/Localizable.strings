@@ -112,7 +112,7 @@
 "map.button.start" = "开始定位";
 
 "map.restore.banner.stale" = "外设连接已断开，但系统仍在缓存上次定位（室内弱信号常见）。点击下方一键刷新定位服务即可立即恢复真实位置。";
-"map.restore.banner.button" = "一键刷新定位服务（恢复真实位置）";
+"map.restore.banner.button" = "一键刷新（恢复真实 GPS）";
 "map.restore.banner.working" = "已发送断开与失效报文，正在唤醒本机真实 GPS 恢复定位…";
 "map.restore.banner.refresh_now" = "立即刷新";
 
@@ -120,8 +120,8 @@
 "map.live.confirmed.subtitle" = "系统已确认外设来源（isProducedByAccessory = true），可直接切去任意 App";
 "map.live.waiting_sub.detail" = "MFi 鉴权已通过，但系统尚未订阅外设 GPS。点击下方一键刷新（含悬浮 7 秒倒计时）即可唤醒订阅。";
 "map.live.pending_lock.detail" = "NMEA 已连通，但系统仍在沿用本机缓存定位。点击下方一键刷新（含悬浮 7 秒倒计时）即可 100% 强制切换。";
-"map.live.pending_lock.distant_detail" = "目标距真实位置 >915 km，已被系统 Wi-Fi / 基站筛选（CLNmeaScreener）拦截。点击下方一键刷新；开启飞行模式时请同时在系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会扫描），或配合防回弹规则使用。";
-"map.live.refresh_button" = "一键刷新定位服务（浮窗指引）";
+"map.live.pending_lock.distant_detail" = "目标距真实位置 >15 km，已被系统 Wi-Fi / 基站筛选（CLNmeaScreener）拦截。点击下方一键刷新；开启飞行模式时请同时在系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会扫描），或配合防回弹规则使用。";
+"map.live.refresh_button" = "一键刷新（浮窗 + 设置指引）";
 "map.live.connecting" = "正在建立本机外设通道并完成 MFi 鉴权…";
 "map.live.waking_sub" = "鉴权成功，正在自动唤醒系统外设 GPS 订阅…";
 "map.live.injecting" = "正在高速注入 NMEA 坐标，等待系统锁定外设源…";
@@ -319,6 +319,7 @@
 "pip.finish.restored.message" = "已切回本机真实 GPS，可返回任意 App 使用";
 "pip.finish.cancelled.headline" = "定位刷新已取消";
 "pip.finish.stopped.message" = "定位会话已停止";
+"pip.settings_path_hint" = "路径：设置 > 隐私与安全性 > 定位服务";
 
 /* Errors */
 "error.mfi_unavailable" = "内置配件认证组件不可用，请重新安装应用。";
@@ -386,7 +387,7 @@
 "route.status.moving_lap_goal" = "轨迹模拟中 · 第 %d/%d 圈";
 
 /* 远距离预警与防回弹代理规则 */
-"map.distant.warning" = "距当前真实位置 %@（>915 km），建议使用更长刷新倒计时或防回弹规则";
+"map.distant.warning" = "距当前真实位置 %@（>15 km），建议使用更长刷新倒计时或防回弹规则";
 "map.distant.rules_button" = "防回弹规则";
 "settings.refresh_countdown.title" = "刷新浮窗倒计时";
 "settings.refresh_countdown.auto" = "自动 (7s / 18s)";
@@ -398,7 +399,7 @@
 "settings.shortcuts.coord_summary" = "支持直接传入任意经纬度（WGS-84 或 GCJ-02）联动自动化";
 
 "proxy_rules.title" = "防回弹代理规则";
-"proxy_rules.intro.title" = "稳定锁定远距离坐标（>915 km）";
+"proxy_rules.intro.title" = "稳定锁定远距离坐标（>15 km）";
 "proxy_rules.intro.body" = "仅屏蔽苹果 gs-loc Wi-Fi/基站辅助校验域名，可在不开启飞行模式的情况下大幅降低远距离回弹概率。";
 "proxy_rules.format.header" = "规则格式";
 "proxy_rules.format.label" = "代理软件";
@@ -446,3 +447,31 @@
 "intent.start_coord.title" = "指定坐标定位";
 "intent.start_coord.desc" = "按自定义经纬度（支持 WGS-84 与 GCJ-02）启动虚拟外设定位，适合自动化与 NFC 联动。";
 "Locate at (${latitude}, ${longitude})" = "定位到坐标 (${latitude}, ${longitude})";
+
+/* In-app Guide & FAQ */
+"faq.button" = "常见问题";
+"faq.title" = "常见问题";
+"guide.button" = "教程";
+"guide.title" = "使用教程";
+"guide.subtitle" = "按步骤完成定位刷新与验证。";
+"guide.step.accessibility" = "第 %d 步：%@";
+"guide.step.0.title" = "教程总览";
+"guide.step.0.detail" = "新手仔细查看教程";
+"guide.step.1.title" = "选择地点并开始";
+"guide.step.1.detail" = "在地图上选择目标地点，然后点击「开始定位」。";
+"guide.step.2.title" = "关闭定位服务";
+"guide.step.2.detail" = "按浮窗指引打开系统定位服务设置，暂时关闭「定位服务」。";
+"guide.step.3.title" = "等待倒计时";
+"guide.step.3.detail" = "保持定位服务关闭，等待浮窗倒计时结束；不要提前重新开启。";
+"guide.step.4.title" = "重新打开定位服务";
+"guide.step.4.detail" = "倒计时结束后，重新开启系统定位服务。";
+"guide.step.5.title" = "确认定位已生效";
+"guide.step.5.detail" = "返回 MGReloc，等待页面显示外设定位已生效。";
+"guide.step.6.title" = "在其他地图中验证";
+"guide.step.6.detail" = "切换到其他地图 App，确认显示位置与所选地点一致。";
+"guide.step.7.title" = "卫星地图核对";
+"guide.step.7.detail" = "可切换卫星图层，核对位置与周边道路、建筑是否相符。";
+"guide.step.8.title" = "留意远距离提示";
+"guide.step.8.detail" = "远距离时系统筛选可能影响结果，请参考常见问题和应用内提示。";
+"guide.step.9.title" = "检查设置并结束";
+"guide.step.9.detail" = "确认已开启「精确位置」；结束时点击「停止并恢复」返回设备真实定位。";

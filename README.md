@@ -40,7 +40,7 @@
 
 | 模块 | 能力说明 |
 | :--- | :--- |
-| **定格定位** | 地图点击选点、视野内实时搜索联想（Apple `MKLocalSearch` + OpenStreetMap Nominatim 兜底）、手动输入 WGS-84 / GCJ-02 坐标与海拔、自动查询真实地形海拔、多级反地理编码兜底、选点距真实位置测距与 >15 km 远距离预警、运行中浏览并热更新目标位置 |
+| **定格定位** | 地图点击选点、视野内实时搜索联想（Apple `MKLocalSearch` + OpenStreetMap Nominatim 兜底）、手动输入 WGS-84 / GCJ-02 坐标与海拔、自动查询真实地形海拔、多级反地理编码兜底、选点距真实位置测距与 >915 km 远距离预警、运行中浏览并热更新目标位置 |
 | **轨迹模拟** | 支持 **贴路规划**（多途经点沿路规划、长按拖动途经点微调）、**手绘轨迹**（单指描画操场跑道/公园环线，靠近起点自动平滑闭合）与 **GPX 导入/导出**（GPX 1.0/1.1），支持 **中段起跑**（拖动起跑进度条从路线任意位置出发）；内置步行/跑步/骑行/驾车 4 档预设、实时调速与 **配速（min/km）显示**、拟真配速波动与转弯减速、可选 **模拟红绿灯/短暂停顿**；支持单次/折返/闭合循环及 **目标里程 / 目标圈数自动停止** |
 | **虚拟摇杆** | 独立 **360° 悬浮虚拟摇杆** 自由漫游模式，支持实时推杆转向、4 档快捷速度与自由调速，支持 **锁定航向自动巡航**（后台持续按锁定方向匀速行进） |
 | **多源地图与纠偏** | 默认使用 **Apple 地图（MapKit 原生）** 并内置精确中国大陆多边形 GCJ-02 ↔ WGS-84 双向纠偏（港澳台与海外零偏移）；同时内置免 API Key 的 **全球街道图（Esri） / OpenStreetMap / 全球卫星图** 纯原生 WGS-84 瓦片地图；可选 ±0.6 m 自然微漂移与关闭灵动岛后台提示 |
@@ -59,10 +59,10 @@
 | :--- | :--- | :--- | :--- |
 | **底层原理** | 通过系统 `CoreAccessories` 创建本机虚拟外设与 iAP2 端点，完成 MFi-v3 鉴权后流式注入 NMEA-0183（`$GPGGA` / `$GPRMC`） | 通过代理模块或本地 Packet Tunnel 对 `gs-loc`（`/clls/wloc`）执行 HTTPS 解密（MitM），改写返回的 Wi-Fi / 基站定位坐标 | 通过 `LocalDevVPN` 本地回环与设备配对，调用系统开发者位置模拟服务（与 Xcode `Simulate Location` 同源） |
 | **前置环境依赖** | 仅需签名安装 App；**无需电脑、配对文件、VPN/代理回环或 CA 证书**，蜂窝网络可单机运行 | 需第三方代理工具（Surge / Shadowrocket / Loon / QX 等）或内置 Packet Tunnel，且须**安装并完全信任自签 CA 根证书** | 需安装并连接 **`LocalDevVPN`**、完成设备配对（部分系统首次需借助电脑） |
-| **VPN 槽位占用** | **不占用**（本地 ≤15 km 无需代理；远距离可选防回弹规则可复用现有代理） | **占用**（依赖代理软件或 Packet Tunnel 接管流量） | **占用**（需保持 `LocalDevVPN` 隧道连接，难以直接与其他代理并存） |
+| **VPN 槽位占用** | **不占用**（本地 ≤915 km 无需代理；远距离可选防回弹规则可复用现有代理） | **占用**（依赖代理软件或 Packet Tunnel 接管流量） | **占用**（需保持 `LocalDevVPN` 隧道连接，难以直接与其他代理并存） |
 | **`CoMGRelocation` 来源标识** | `isProducedByAccessory = true`<br>`isSimulatedBySoftware = false`（标准外设 GPS 身份） | `isProducedByAccessory = false`<br>`isSimulatedBySoftware = false`（常规网络定位） | `isProducedByAccessory = false`<br>`isSimulatedBySoftware = true`（系统明确标记为软件模拟） |
 | **受信任资产版本 `1014` 影响** | **不受影响**（不进行 HTTPS MitM 解密，可选防回弹规则仅 `REJECT` 拦截） | **受信任资产版本为 `1014` 时失效，此前版本有效** | **不受影响**（不依赖 `gs-loc` MitM 解密） |
-| **主要局限** | 需自签/侧载安装；>15 km 远距离受 `CLNmeaScreener` 筛查（需配防回弹规则或关闭 Wi-Fi/飞行模式）；后台受 Jetsam 管控 | **受信任资产版本 `1014` 下 MitM 失效**；高版本 iOS `locationd` 缓存顽固，常需飞行模式或重启清缓存 | 需维护设备配对状态与 `LocalDevVPN` 隧道；系统层面带有 `isSimulatedBySoftware = true` 软件模拟标记 |
+| **主要局限** | 需自签/侧载安装；>915 km 远距离受 `CLNmeaScreener` 筛查（需配防回弹规则或关闭 Wi-Fi/飞行模式）；后台受 Jetsam 管控 | **受信任资产版本 `1014` 下 MitM 失效**；高版本 iOS `locationd` 缓存顽固，常需飞行模式或重启清缓存 | 需维护设备配对状态与 `LocalDevVPN` 隧道；系统层面带有 `isSimulatedBySoftware = true` 软件模拟标记 |
 
 ---
 
@@ -86,15 +86,15 @@
 
 > 协议握手与数据 ACK 仅代表报文已送达外设通道，定位是否真正生效请以首页状态或 **「实测与日志」** 页的 `CoMGRelocation` 实测坐标及外设来源标志为准。
 >
-> **远距离提示（>15 km）**：本地 15 km 以内定位与轨迹在正常开启 Wi-Fi 与蜂窝网络下即可持续平滑运行；如模拟距离真实位置超过 15 km 的跨城/跨国坐标或轨迹，建议配置下方 **[远距离防回弹代理规则](#远距离防回弹代理规则)**（屏蔽 `gs-loc`，无需断网），或开启飞行模式并在「设置 → 无线局域网」中彻底关闭 Wi-Fi，以避免系统 `CLNmeaScreener` 按附近 Wi-Fi/基站回弹坐标。
+> **远距离提示（>915 km）**：本地 915 km 以内定位与轨迹在正常开启 Wi-Fi 与蜂窝网络下即可持续平滑运行；如模拟距离真实位置超过 915 km 的跨城/跨国坐标或轨迹，建议配置下方 **[远距离防回弹代理规则](#远距离防回弹代理规则)**（屏蔽 `gs-loc`，无需断网），或开启飞行模式并在「设置 → 无线局域网」中彻底关闭 Wi-Fi，以避免系统 `CLNmeaScreener` 按附近 Wi-Fi/基站回弹坐标。
 
 ---
 
 ## 远距离防回弹代理规则
 
-当模拟坐标与真实位置相距 **>15 km**（跨城 / 跨国）时，iOS `locationd` 会通过 `gs-loc.apple.com` 与 `gs-loc-cn.apple.com` 查询附近 Wi-Fi / 基站数据库以复核位置，可能导致外设定位被 `CLNmeaScreener` 拦截、航位推算冻结或回弹。
+当模拟坐标与真实位置相距 **>915 km**（跨城 / 跨国）时，iOS `locationd` 会通过 `gs-loc.apple.com` 与 `gs-loc-cn.apple.com` 查询附近 Wi-Fi / 基站数据库以复核位置，可能导致外设定位被 `CLNmeaScreener` 拦截、航位推算冻结或回弹。
 
-通过代理工具仅拒绝（`REJECT`）这两个定位校验域名，即可在**保持正常联网、无需开启飞行模式**的前提下大幅提升远距离与长时后台会话稳定性。可在 App 内 **「设置 → 防回弹代理规则」**（或首页 >15 km 预警条右侧 **「代理规则」** 按钮）一键复制或导出模块文件，也可直接添加以下规则：
+通过代理工具仅拒绝（`REJECT`）这两个定位校验域名，即可在**保持正常联网、无需开启飞行模式**的前提下大幅提升远距离与长时后台会话稳定性。可在 App 内 **「设置 → 防回弹代理规则」**（或首页 >915 km 预警条右侧 **「代理规则」** 按钮）一键复制或导出模块文件，也可直接添加以下规则：
 
 **Surge（`.sgmodule`）/ Shadowrocket（`.module`）/ Loon（`.plugin`）**
 
@@ -180,7 +180,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/MGReloc.app build/Payloa
 (cd build && zip -qr MGReloc.ipa Payload)
 ```
 
-在 Xcode 中配置自己的签名直接安装，或对打包后的 `build/MGReloc.ipa` 自行签名安装。应用 Bundle ID 为 `dev.MGReloc.ios`，显示名称为 `MGReloc`。
+在 Xcode 中配置自己的签名直接安装，或对打包后的 `build/MGReloc.ipa` 自行签名安装。应用 Bundle ID 为 `com.clp.hk.mgreloc，显示名称为 `MGReloc`。
 
 ---
 
@@ -213,11 +213,11 @@ iAP2 握手与 NMEA ACK 仅表示数据已成功发送至本机虚拟外设通�
 轨迹定位不生效通常由以下两类系统机制引起：
 
 1. **尚未在起点完成外设锁定**：为避免系统还未切换到外设源就空跑路线，MGReloc 启动轨迹后会先在起点高频发送 NMEA，直到 `CoMGRelocation` 实测确认外设来源（`isProducedByAccessory = true` 且与起点误差 `< 25 m`）后才会真正开始沿轨迹推进；若一直提示「等待锁定起点」，请先执行一次定位服务刷新。
-2. **iOS 底层 `CLNmeaScreener` 远距离筛查拦截**：`locationd` 在接收外设 NMEA 时，会持续比对手机扫描到的附近 **Wi-Fi（约 15 km 阈值）** 与 **蜂窝基站 / LAC（约 1.4 km ~ 149 km 阈值）**：
-   - **本地 15 km 以内轨迹**：正常开启 Wi-Fi 与蜂窝网络即可持续平滑移动；
-   - **超过 15 km 的跨城 / 跨国轨迹**：一旦系统扫描到附近 Wi-Fi 或基站与模拟坐标距离过远，后续移动点位会被 `CLNmeaScreener` 拦截并退化为 `@ClxADL` 航位推算冻结或直接回弹到真实位置（此时 MGReloc 会自动原地暂停等待重新锁定）。
+2. **iOS 底层 `CLNmeaScreener` 远距离筛查拦截**：`locationd` 在接收外设 NMEA 时，会持续比对手机扫描到的附近 **Wi-Fi（约 915 km 阈值）** 与 **蜂窝基站 / LAC（约 1.4 km ~ 149 km 阈值）**：
+   - **本地 915 km 以内轨迹**：正常开启 Wi-Fi 与蜂窝网络即可持续平滑移动；
+   - **超过 915 km 的跨城 / 跨国轨迹**：一旦系统扫描到附近 Wi-Fi 或基站与模拟坐标距离过远，后续移动点位会被 `CLNmeaScreener` 拦截并退化为 `@ClxADL` 航位推算冻结或直接回弹到真实位置（此时 MGReloc 会自动原地暂停等待重新锁定）。
 
-**解决方法**：模拟距离真实位置 **超过 15 km** 的连续轨迹时，推荐启用 **[远距离防回弹代理规则](#远距离防回弹代理规则)**（在 Surge / Shadowrocket / Loon / Clash / Quantumult X 中 `REJECT` `gs-loc.apple.com` 与 `gs-loc-cn.apple.com`，可保持正常联网）；或开启 **飞行模式** 并在「设置 → 无线局域网」中彻底关闭 Wi-Fi（控制中心关闭仍会扫描），即可稳定持续沿道路移动。
+**解决方法**：模拟距离真实位置 **超过 915 km** 的连续轨迹时，推荐启用 **[远距离防回弹代理规则](#远距离防回弹代理规则)**（在 Surge / Shadowrocket / Loon / Clash / Quantumult X 中 `REJECT` `gs-loc.apple.com` 与 `gs-loc-cn.apple.com`，可保持正常联网）；或开启 **飞行模式** 并在「设置 → 无线局域网」中彻底关闭 Wi-Fi（控制中心关闭仍会扫描），即可稳定持续沿道路移动。
 </details>
 
 <details>
@@ -241,7 +241,7 @@ MGReloc 的本机虚拟外设通道直接运行在 App 进程内，受非越狱 
 **延长稳定运行时间的建议**：
 
 - 在系统设置中将 MGReloc 的定位权限设为 **「始终」** 并保持 **「精确位置」** 开启；
-- 远距离（>15 km）长时挂机建议开启 **[防回弹代理规则](#远距离防回弹代理规则)**（屏蔽 `gs-loc.apple.com` 与 `gs-loc-cn.apple.com`）；
+- 远距离（>915 km）长时挂机建议开启 **[防回弹代理规则](#远距离防回弹代理规则)**（屏蔽 `gs-loc.apple.com` 与 `gs-loc-cn.apple.com`）；
 - 关闭 **低电量模式**，挂机期间尽量减少切换高内存消耗应用；
 - 在设置页开启 **「自然微漂移」**，并可将 NMEA 发送间隔适当调大至 **2.0–3.0 秒** 以降低后台 CPU 唤醒频率与功耗；
 - 若会话意外被系统回收，重新打开 MGReloc 首页后可直接点击 **「恢复」** 一键续接上次定位。
@@ -250,7 +250,7 @@ MGReloc 的本机虚拟外设通道直接运行在 App 进程内，受非越狱 
 <details>
 <summary><strong>7. 为什么配置了 <code>gs-loc</code> 代理规则后，远距离定格定位仍可能出现 <code>dead_reckoning_screening_block</code> 并回弹？</strong></summary>
 
-日志中的 `dead_reckoning_screening_block` **不是**运动传感器/陀螺仪检测，而是 `CLNmeaScreener` 拦截外设 NMEA 后，`locationd` 的 `@ClxADL` 航位推算模块在 10–30 秒内滑行、垂直精度持续膨胀（`>= 20 m`）并最终回退真实位置的表现；**无论是定格定位还是轨迹模拟，超过 15 km 都会经过同一套筛查机制**。
+日志中的 `dead_reckoning_screening_block` **不是**运动传感器/陀螺仪检测，而是 `CLNmeaScreener` 拦截外设 NMEA 后，`locationd` 的 `@ClxADL` 航位推算模块在 10–30 秒内滑行、垂直精度持续膨胀（`>= 20 m`）并最终回退真实位置的表现；**无论是定格定位还是轨迹模拟，超过 915 km 都会经过同一套筛查机制**。
 
 代理规则可屏蔽 `locationd` 联网查询新瓦片，但在跨城/跨国场景下仍有三种绕开网络的触发途径：
 

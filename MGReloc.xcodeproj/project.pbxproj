@@ -34,6 +34,9 @@
 		85B8D88230C2B9AB00A51655 /* identity.pk8 in Resources */ = {isa = PBXBuildFile; fileRef = 85B8D88030C2B9AB00A51655 /* identity.pk8 */; };
 		85B8D88330C2B9AB00A51655 /* certificate.p7b in Resources */ = {isa = PBXBuildFile; fileRef = 85B8D87F30C2B9AB00A51655 /* certificate.p7b */; };
 		85B8D88430C2B9AB00A51655 /* .gitkeep in Resources */ = {isa = PBXBuildFile; fileRef = 85B8D87E30C2B9AB00A51655 /* .gitkeep */; };
+		85B8D95630CC218400A51655 /* FAQ.html in Resources */ = {isa = PBXBuildFile; fileRef = 85B8D95530CC218400A51655 /* FAQ.html */; };
+		85B8D95830CC21A500A51655 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B8D95730CC21A500A51655 /* TutorialView.swift */; };
+		85B8D95A30CC21F100A51655 /* FAQView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85B8D95930CC21F100A51655 /* FAQView.swift */; };
 		860DFC85B98B5F852C9F532C /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B0E10CE91EAA37DC5056CFE /* CoreLocation.framework */; };
 		946CDB3F3CE0DF37EB6A5259 /* MGRelocApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107C87E85734440925389836 /* MGRelocApp.swift */; };
 		AE0A833DF62E6A10DC92536D /* PlacesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5146100BC29EEFE1D57A3AA1 /* PlacesSheet.swift */; };
@@ -91,6 +94,9 @@
 		85B8D87E30C2B9AB00A51655 /* .gitkeep */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitkeep; sourceTree = "<group>"; };
 		85B8D87F30C2B9AB00A51655 /* certificate.p7b */ = {isa = PBXFileReference; lastKnownFileType = file; path = certificate.p7b; sourceTree = "<group>"; };
 		85B8D88030C2B9AB00A51655 /* identity.pk8 */ = {isa = PBXFileReference; lastKnownFileType = file; path = identity.pk8; sourceTree = "<group>"; };
+		85B8D95530CC218400A51655 /* FAQ.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = FAQ.html; sourceTree = "<group>"; };
+		85B8D95730CC21A500A51655 /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
+		85B8D95930CC21F100A51655 /* FAQView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FAQView.swift; sourceTree = "<group>"; };
 		8A96B8728584B7F5E37D2ACB /* JoystickPadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoystickPadView.swift; sourceTree = "<group>"; };
 		8CC9A62B9DE4E6EB870CDCD3 /* RLMFiSigner.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RLMFiSigner.m; sourceTree = "<group>"; };
 		8D0C87683C6D8173DE104180 /* LiveCoreLocationMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCoreLocationMonitor.swift; sourceTree = "<group>"; };
@@ -184,6 +190,7 @@
 				5E174E4E40873ACEF78744DF /* Assets.xcassets */,
 				29EED7363A6D049A5CE8120A /* InfoPlist.strings */,
 				481BB485B1DD7DCCC2C284DF /* Localizable.strings */,
+				85B8D95530CC218400A51655 /* FAQ.html */,
 			);
 			name = Resources;
 			path = MGReloc/Resources;
@@ -259,6 +266,8 @@
 				0039FDF8415F28A276A9FC30 /* MGRelocTheme.swift */,
 				C3BA8E218C73FE7D2B1330A4 /* WebMercatorMapView.swift */,
 				85AFA4BC30CC04F700B5D9ED /* InAppTechSplashView.swift */,
+				85B8D95730CC21A500A51655 /* TutorialView.swift */,
+				85B8D95930CC21F100A51655 /* FAQView.swift */,
 			);
 			name = UI;
 			path = MGReloc/UI;
@@ -327,6 +336,7 @@
 				CB5CDD966D6CBD41B143BB84 /* Assets.xcassets in Resources */,
 				85B8D88230C2B9AB00A51655 /* identity.pk8 in Resources */,
 				85B8D88330C2B9AB00A51655 /* certificate.p7b in Resources */,
+				85B8D95630CC218400A51655 /* FAQ.html in Resources */,
 				85B8D88430C2B9AB00A51655 /* .gitkeep in Resources */,
 				F3C52E6FF921DB3FA5A0B039 /* InfoPlist.strings in Resources */,
 				3A44DCBC187D0C070D9A15BE /* Localizable.strings in Resources */,
@@ -359,6 +369,7 @@
 				EF280A6D2B22747C6F0E3A68 /* Localization.swift in Sources */,
 				F7DB4FCAAAA968F4327888BB /* LocationRefreshPresenter.swift in Sources */,
 				4FD27B5C8B313D8C370335CD /* MapPickerView.swift in Sources */,
+				85B8D95A30CC21F100A51655 /* FAQView.swift in Sources */,
 				7BDDE8916EC3B3CD6FF11E2D /* NMEAGenerator.swift in Sources */,
 				1654FA90B58920AD5AF5CD47 /* NominatimSearchClient.swift in Sources */,
 				AE0A833DF62E6A10DC92536D /* PlacesSheet.swift in Sources */,
@@ -367,6 +378,7 @@
 				54521575868A0C22599BC477 /* RLIAP2Wire.m in Sources */,
 				009471309CEF715784DBF635 /* RLMFiSigner.m in Sources */,
 				07874DF23AB1FE87C5FFEEB1 /* RLStreamSocket.m in Sources */,
+				85B8D95830CC21A500A51655 /* TutorialView.swift in Sources */,
 				159018AFBDECEB4E60B4F58D /* RLVirtualAccessoryTransport.m in Sources */,
 				946CDB3F3CE0DF37EB6A5259 /* MGRelocApp.swift in Sources */,
 				F44CE75AD1959D9D8EE7A989 /* MGRelocAppIntents.swift in Sources */,

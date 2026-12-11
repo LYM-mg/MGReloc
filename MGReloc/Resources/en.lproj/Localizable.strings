@@ -112,7 +112,7 @@
 "map.button.start" = "Start Location";
 
 "map.restore.banner.stale" = "Accessory disconnected, but iOS is still caching the previous location (common indoors). Tap below for a 1-tap refresh to restore real GPS.";
-"map.restore.banner.button" = "1-Tap Refresh Location Services (Restore)";
+"map.restore.banner.button" = "1-Tap Refresh (Restore Real GPS)";
 "map.restore.banner.working" = "Disconnect & void NMEA sent. Waking internal GPS…";
 "map.restore.banner.refresh_now" = "Refresh Now";
 
@@ -121,7 +121,7 @@
 "map.live.waiting_sub.detail" = "MFi auth succeeded, but iOS hasn't subscribed to accessory GPS yet. Tap below for a 1-tap refresh (with 7s PiP timer).";
 "map.live.pending_lock.detail" = "NMEA connected, but iOS is still holding its cached location. Tap below for a 1-tap refresh (with 7s PiP timer).";
 "map.live.pending_lock.distant_detail" = "Target is >915 km from your real location and blocked by iOS Wi-Fi/Cell screening (CLNmeaScreener). Tap refresh below; when using Airplane Mode, also turn Wi-Fi fully OFF in Settings → Wi-Fi (Control Center still scans), or use anti-snapback rules.";
-"map.live.refresh_button" = "1-Tap Refresh Location Services (PiP Guide)";
+"map.live.refresh_button" = "1-Tap Refresh (PiP + Settings Guide)";
 "map.live.connecting" = "Creating local accessory channel & MFi auth…";
 "map.live.waking_sub" = "Authenticated. Waking system accessory GPS subscription…";
 "map.live.injecting" = "Streaming high-rate NMEA, waiting for system lock…";
@@ -319,6 +319,7 @@
 "pip.finish.restored.message" = "Switched back to device GPS. Safe to switch apps.";
 "pip.finish.cancelled.headline" = "Location Refresh Cancelled";
 "pip.finish.stopped.message" = "Location session stopped";
+"pip.settings_path_hint" = "Path: Settings > Privacy & Security > Location Services";
 
 /* Errors */
 "error.mfi_unavailable" = "Bundled accessory authentication component is unavailable. Please reinstall the app.";
@@ -446,3 +447,31 @@
 "intent.start_coord.title" = "Start Location at Coordinates";
 "intent.start_coord.desc" = "Inject virtual GPS at custom latitude and longitude (supports WGS-84 and GCJ-02), ideal for Shortcuts and NFC automations.";
 "Locate at (${latitude}, ${longitude})" = "Locate at (${latitude}, ${longitude})";
+
+/* In-app Guide & FAQ */
+"faq.button" = "FAQ";
+"faq.title" = "Frequently Asked Questions";
+"guide.button" = "Guide";
+"guide.title" = "Getting Started";
+"guide.subtitle" = "Follow these steps to refresh and verify your location.";
+"guide.step.accessibility" = "Step %d: %@";
+"guide.step.0.title" = "Tutorial Overview";
+"guide.step.0.detail" = "If you’re new, take a careful look through this guide.";
+"guide.step.1.title" = "Choose a place and start";
+"guide.step.1.detail" = "Select a destination on the map, then tap Start Location.";
+"guide.step.2.title" = "Turn off Location Services";
+"guide.step.2.detail" = "Follow the floating guide to open iOS Location Services settings and turn the service off briefly.";
+"guide.step.3.title" = "Wait for the countdown";
+"guide.step.3.detail" = "Keep Location Services off until the floating countdown finishes.";
+"guide.step.4.title" = "Turn Location Services back on";
+"guide.step.4.detail" = "When the countdown ends, turn Location Services back on.";
+"guide.step.5.title" = "Confirm the location is active";
+"guide.step.5.detail" = "Return to MGReloc and wait for the accessory location status to be confirmed.";
+"guide.step.6.title" = "Verify in another map app";
+"guide.step.6.detail" = "Switch to another map app and confirm it shows the selected place.";
+"guide.step.7.title" = "Cross-check with satellite imagery";
+"guide.step.7.detail" = "Optionally use satellite imagery to compare the position with nearby roads and buildings.";
+"guide.step.8.title" = "Check long-distance notices";
+"guide.step.8.detail" = "System filtering may affect distant locations. Refer to the FAQ and in-app notices.";
+"guide.step.9.title" = "Check settings and finish";
+"guide.step.9.detail" = "Make sure Precise Location is enabled. When finished, tap Stop & Restore to return to the device's real location.";

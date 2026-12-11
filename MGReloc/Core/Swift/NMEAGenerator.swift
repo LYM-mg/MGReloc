@@ -260,6 +260,10 @@ public struct NMEATelemetrySynthesizer: Sendable {
     private var ticksUntilSatelliteStep: Int
     private var ticksUntilHdopStep: Int
     private var ticksUntilGeoidStep: Int
+    private var jitterNorthMeters: Double
+    private var jitterEastMeters: Double
+    private var jitterUpMeters: Double
+    private var ticksUntilJitterStep: Int
 
     public init() {
         self.satellites = Int.random(in: 10...12)
@@ -269,6 +273,10 @@ public struct NMEATelemetrySynthesizer: Sendable {
         self.ticksUntilSatelliteStep = Int.random(in: 10...22)
         self.ticksUntilHdopStep = Int.random(in: 5...12)
         self.ticksUntilGeoidStep = Int.random(in: 12...26)
+        self.jitterNorthMeters = 0.0
+        self.jitterEastMeters = 0.0
+        self.jitterUpMeters = 0.0
+        self.ticksUntilJitterStep = Int.random(in: 2...5)
     }
 
     private static func normalizeCourse(_ deg: Double) -> Double {
@@ -283,6 +291,34 @@ public struct NMEATelemetrySynthesizer: Sendable {
         microJitterEnabled: Bool
     ) -> Frame {
         var loc = rawLocation
+
+        // 0. Smooth stationary micro-drift: correlated random walk with small bounded steps.
+        // This avoids frame-to-frame random jumps that can look synthetic in long sessions.
+        let isStationary = loc.speedKnots <= 0.01
+        if confirmed && microJitterEnabled && isStationary {
+            ticksUntilJitterStep -= 1
+            if ticksUntilJitterStep <= 0 {
+                jitterNorthMeters = min(0.6, max(-0.6, jitterNorthMeters + Double.random(in: -0.12...0.12)))
+                jitterEastMeters = min(0.6, max(-0.6, jitterEastMeters + Double.random(in: -0.12...0.12)))
+                jitterUpMeters = min(0.3, max(-0.3, jitterUpMeters + Double.random(in: -0.06...0.06)))
+                ticksUntilJitterStep = Int.random(in: 2...5)
+            }
+
+            let dLat = jitterNorthMeters / 111_320.0
+            let cosLat = max(0.01, cos(loc.latitude * .pi / 180.0))
+            let dLon = jitterEastMeters / (111_320.0 * cosLat)
+            loc.latitude = min(90.0, max(-90.0, loc.latitude + dLat))
+            loc.longitude = min(180.0, max(-180.0, loc.longitude + dLon))
+            loc.altitude = min(50_000.0, max(-500.0, loc.altitude + jitterUpMeters))
+        } else {
+            // Decay offsets back toward zero smoothly when moving or jitter disabled.
+            jitterNorthMeters *= 0.72
+            jitterEastMeters *= 0.72
+            jitterUpMeters *= 0.68
+            if abs(jitterNorthMeters) < 0.01 { jitterNorthMeters = 0 }
+            if abs(jitterEastMeters) < 0.01 { jitterEastMeters = 0 }
+            if abs(jitterUpMeters) < 0.01 { jitterUpMeters = 0 }
+        }
 
         // 1. Geoid separation: physically anchored to EGM96(lat, lon) with imperceptible ±0.1 m slow drift.
         let baseGeoid = NMEAGenerator.estimatedGeoidSeparation(

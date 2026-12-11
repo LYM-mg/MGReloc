@@ -112,7 +112,7 @@
 "map.button.start" = "位置情報を開始";
 
 "map.restore.banner.stale" = "アクセサリ接続は終了しましたが、iOSに直前の位置キャッシュが残っています（屋内ではよくある現象です）。下のワンタップ更新で本来のGPSに戻せます。";
-"map.restore.banner.button" = "位置情報サービスをワンタップ更新（復元）";
+"map.restore.banner.button" = "ワンタップ更新（実GPSへ復元）";
 "map.restore.banner.working" = "切断および無効NMEAを送信しました。内蔵GPSを起動中…";
 "map.restore.banner.refresh_now" = "今すぐ更新";
 
@@ -121,7 +121,7 @@
 "map.live.waiting_sub.detail" = "MFi認証は完了しましたが、iOSがまだアクセサリGPSを購読していません。下からワンタップ更新（7秒PiPタイマー付き）を実行してください。";
 "map.live.pending_lock.detail" = "NMEAは接続済みですが、iOSがキャッシュ済みの位置情報を保持しています。下からワンタップ更新（7秒PiPタイマー付き）を実行してください。";
 "map.live.pending_lock.distant_detail" = "指定地点が現在地から15km以上離れており、iOSのWi-Fi／基地局検証（CLNmeaScreener）によりブロックされています。下から更新してください。機内モード使用時は「設定 → Wi-Fi」でWi-Fiを完全にオフ（コントロールセンターではスキャン継続）にするか、防回弾ルールを併用してください。";
-"map.live.refresh_button" = "位置情報サービスをワンタップ更新（PiPガイド）";
+"map.live.refresh_button" = "ワンタップ更新（PiP + 設定ガイド）";
 "map.live.connecting" = "ローカルアクセサリ通信路の作成とMFi認証を実行中…";
 "map.live.waking_sub" = "認証完了。システムのアクセサリGPS購読を起動中…";
 "map.live.injecting" = "高速NMEAストリームを送信中、システムロックを待機しています…";
@@ -319,6 +319,7 @@
 "pip.finish.restored.message" = "端末の本来のGPSに戻りました。他のアプリへ切り替え可能です。";
 "pip.finish.cancelled.headline" = "位置情報の更新をキャンセル";
 "pip.finish.stopped.message" = "位置情報セッションを停止しました";
+"pip.settings_path_hint" = "経路: 設定 > プライバシーとセキュリティ > 位置情報サービス";
 
 /* Errors */
 "error.mfi_unavailable" = "内蔵のアクセサリ認証コンポーネントを利用できません。アプリを再インストールしてください。";
@@ -446,3 +447,31 @@
 "intent.start_coord.title" = "座標を指定して位置を開始";
 "intent.start_coord.desc" = "指定した緯度・経度（WGS-84 / GCJ-02 対応）で仮想 GPS を開始します。";
 "Locate at (${latitude}, ${longitude})" = "座標 (${latitude}, ${longitude}) に位置を設定";
+
+/* In-app Guide & FAQ */
+"faq.button" = "FAQ";
+"faq.title" = "よくある質問";
+"guide.button" = "ガイド";
+"guide.title" = "使い方ガイド";
+"guide.subtitle" = "手順に沿って位置情報を更新し、結果を確認してください。";
+"guide.step.accessibility" = "ステップ %d：%@";
+"guide.step.0.title" = "ガイドの概要";
+"guide.step.0.detail" = "初めての方は、ガイドをよくお読みください。";
+"guide.step.1.title" = "場所を選んで開始";
+"guide.step.1.detail" = "地図で目的地を選び、「位置情報を開始」をタップします。";
+"guide.step.2.title" = "位置情報サービスをオフ";
+"guide.step.2.detail" = "フローティングガイドに従ってシステム設定を開き、位置情報サービスを一時的にオフにします。";
+"guide.step.3.title" = "カウントダウンを待つ";
+"guide.step.3.detail" = "カウントダウンが終わるまで位置情報サービスをオフのままにします。";
+"guide.step.4.title" = "位置情報サービスを再度オン";
+"guide.step.4.detail" = "カウントダウン終了後、位置情報サービスを再度オンにします。";
+"guide.step.5.title" = "有効状態を確認";
+"guide.step.5.detail" = "MGRelocに戻り、外部位置情報が有効と表示されるまで待ちます。";
+"guide.step.6.title" = "別の地図アプリで確認";
+"guide.step.6.detail" = "別の地図アプリに切り替え、選択した場所が表示されることを確認します。";
+"guide.step.7.title" = "衛星画像で照合";
+"guide.step.7.detail" = "必要に応じて衛星表示に切り替え、周辺の道路や建物と照合します。";
+"guide.step.8.title" = "遠距離の注意を確認";
+"guide.step.8.detail" = "遠距離ではシステムのフィルタリングが影響する場合があります。FAQとアプリ内の案内を確認してください。";
+"guide.step.9.title" = "設定を確認して終了";
+"guide.step.9.detail" = "「正確な位置情報」が有効か確認してください。終了時は「停止して復元」をタップし、端末本来の位置情報に戻します。";

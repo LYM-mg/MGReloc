@@ -138,6 +138,8 @@ public enum ProxyRuleFormat: String, CaseIterable, Identifiable, Sendable {
             [Rule]
             DOMAIN,gs-loc.apple.com,REJECT
             DOMAIN,gs-loc-cn.apple.com,REJECT
+            DOMAIN-SUFFIX,gs-loc.apple.com,REJECT
+            DOMAIN-SUFFIX,gs-loc-cn.apple.com,REJECT
             """
         case .loon:
             return """
@@ -147,6 +149,8 @@ public enum ProxyRuleFormat: String, CaseIterable, Identifiable, Sendable {
             [Rule]
             DOMAIN,gs-loc.apple.com,REJECT
             DOMAIN,gs-loc-cn.apple.com,REJECT
+            DOMAIN-SUFFIX,gs-loc.apple.com,REJECT
+            DOMAIN-SUFFIX,gs-loc-cn.apple.com,REJECT
             """
         case .clash:
             return """
@@ -154,10 +158,14 @@ public enum ProxyRuleFormat: String, CaseIterable, Identifiable, Sendable {
             # Clash / Stash / Mihomo:
             - DOMAIN,gs-loc.apple.com,REJECT
             - DOMAIN,gs-loc-cn.apple.com,REJECT
+            - DOMAIN-SUFFIX,gs-loc.apple.com,REJECT
+            - DOMAIN-SUFFIX,gs-loc-cn.apple.com,REJECT
 
             # Quantumult X:
             host, gs-loc.apple.com, reject
             host, gs-loc-cn.apple.com, reject
+            host-suffix, gs-loc.apple.com, reject
+            host-suffix, gs-loc-cn.apple.com, reject
             """
         }
     }
