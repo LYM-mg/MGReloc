@@ -295,7 +295,7 @@
 "pip.step1.headline" = "① أوقف خدمات الموقع";
 "pip.step1.subtitle" = "يبدأ العد التنازلي لـ 7 ثوانٍ تلقائيًا عند الإيقاف";
 "pip.step1.subtitle_seconds" = "يبدأ العد التنازلي لـ %d ثانية تلقائيًا عند الإيقاف";
-"pip.step1.distant_subtitle_seconds" = "مؤقت تلقائي %d ثانية؛ للمسافات >15 كم تأكد من إيقاف Wi-Fi في الإعدادات";
+"pip.step1.distant_subtitle_seconds" = "مؤقت تلقائي %d ثانية؛ للمسافات >915 كم تأكد من إيقاف Wi-Fi في الإعدادات";
 "pip.step1.restore.subtitle" = "يمسح ذاكرة الإكسسوار المؤقتة؛ يبدأ العد التنازلي لـ 7 ثوانٍ تلقائيًا";
 "pip.step2.headline" = "② جارٍ مسح ذاكرة الموقع المؤقتة للنظام";
 "pip.step2.restore.headline" = "② جارٍ مسح ذاكرة الإكسسوار المؤقتة";
@@ -386,7 +386,7 @@
 "route.status.moving_lap_goal" = "جارٍ المحاكاة · الدورة %d/%d";
 
 /* Distant Location Warning & Anti-Snapback Proxy Rules */
-"map.distant.warning" = "%@ من GPS الحقيقي (>15 كم): يُنصح بتحديث أطول أو قواعد وكيل منع الارتداد.";
+"map.distant.warning" = "%@ من GPS الحقيقي (>915 كم): يُنصح بتحديث أطول أو قواعد وكيل منع الارتداد.";
 "map.distant.rules_button" = "قواعد الوكيل";
 "settings.refresh_countdown.title" = "عداد تحديث PiP";
 "settings.refresh_countdown.auto" = "تلقائي (7 ث / 18 ث)";
@@ -398,7 +398,7 @@
 "settings.shortcuts.coord_summary" = "مرّر خط عرض/طول مخصص (WGS-84 أو GCJ-02) من الأتمتة";
 
 "proxy_rules.title" = "قواعد منع الارتداد";
-"proxy_rules.intro.title" = "استقرار الأقفال بعيدة المدى (>15 كم)";
+"proxy_rules.intro.title" = "استقرار الأقفال بعيدة المدى (>915 كم)";
 "proxy_rules.intro.body" = "حجب نقاط التحقق من Wi-Fi/الشبكة الخاصة بـ Apple gs-loc يمنع الإحداثيات البعيدة من الارتداد دون تبديل وضع الطيران.";
 "proxy_rules.format.header" = "تنسيق القاعدة";
 "proxy_rules.format.label" = "تطبيق الوكيل";

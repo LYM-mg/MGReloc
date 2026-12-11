@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "Verified external source (isProducedByAccessory = true). Safe to switch apps.";
 "map.live.waiting_sub.detail" = "MFi auth succeeded, but iOS hasn't subscribed to accessory GPS yet. Tap below for a 1-tap refresh (with 7s PiP timer).";
 "map.live.pending_lock.detail" = "NMEA connected, but iOS is still holding its cached location. Tap below for a 1-tap refresh (with 7s PiP timer).";
-"map.live.pending_lock.distant_detail" = "Target is >15 km from your real location and blocked by iOS Wi-Fi/Cell screening (CLNmeaScreener). Tap refresh below; when using Airplane Mode, also turn Wi-Fi fully OFF in Settings → Wi-Fi (Control Center still scans), or use anti-snapback rules.";
+"map.live.pending_lock.distant_detail" = "Target is >915 km from your real location and blocked by iOS Wi-Fi/Cell screening (CLNmeaScreener). Tap refresh below; when using Airplane Mode, also turn Wi-Fi fully OFF in Settings → Wi-Fi (Control Center still scans), or use anti-snapback rules.";
 "map.live.refresh_button" = "1-Tap Refresh Location Services (PiP Guide)";
 "map.live.connecting" = "Creating local accessory channel & MFi auth…";
 "map.live.waking_sub" = "Authenticated. Waking system accessory GPS subscription…";
@@ -295,7 +295,7 @@
 "pip.step1.headline" = "① Turn OFF Location Services";
 "pip.step1.subtitle" = "A 7-second countdown starts automatically once off";
 "pip.step1.subtitle_seconds" = "A %ds countdown starts automatically once turned off";
-"pip.step1.distant_subtitle_seconds" = "Auto %ds timer; for >15 km ensure Wi-Fi is OFF in Settings";
+"pip.step1.distant_subtitle_seconds" = "Auto %ds timer; for >915 km ensure Wi-Fi is OFF in Settings";
 "pip.step1.restore.subtitle" = "Clears accessory cache; 7s countdown starts automatically";
 "pip.step2.headline" = "② Clearing System Location Cache";
 "pip.step2.restore.headline" = "② Clearing Accessory Cache";
@@ -386,7 +386,7 @@
 "route.status.moving_lap_goal" = "Simulating · Lap %d/%d";
 
 /* Distant Location Warning & Anti-Snapback Proxy Rules */
-"map.distant.warning" = "%@ from real GPS (>15 km): longer refresh or anti-snapback proxy rules recommended.";
+"map.distant.warning" = "%@ from real GPS (>915 km): longer refresh or anti-snapback proxy rules recommended.";
 "map.distant.rules_button" = "Proxy Rules";
 "settings.refresh_countdown.title" = "PiP Refresh Countdown";
 "settings.refresh_countdown.auto" = "Auto (7s / 18s)";
@@ -398,7 +398,7 @@
 "settings.shortcuts.coord_summary" = "Pass custom latitude/longitude (WGS-84 or GCJ-02) from automations";
 
 "proxy_rules.title" = "Anti-Snapback Rules";
-"proxy_rules.intro.title" = "Stabilize Long-Distance Locks (>15 km)";
+"proxy_rules.intro.title" = "Stabilize Long-Distance Locks (>915 km)";
 "proxy_rules.intro.body" = "Blocking Apple's gs-loc Wi-Fi/Cell verification endpoints prevents distant coordinates from snapping back without toggling Airplane Mode.";
 "proxy_rules.format.header" = "Rule Format";
 "proxy_rules.format.label" = "Proxy App";

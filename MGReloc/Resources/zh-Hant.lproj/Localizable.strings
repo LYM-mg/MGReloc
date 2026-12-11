@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "系統已確認外設來源（isProducedByAccessory = true），可直接切換至其他 App";
 "map.live.waiting_sub.detail" = "MFi 驗證已通過，但系統尚未訂閱外設 GPS。點擊下方一鍵重新整理（含懸浮倒數計時）即可喚醒訂閱。";
 "map.live.pending_lock.detail" = "NMEA 已連通，但系統仍在沿用本機快取定位。點擊下方一鍵重新整理（含懸浮倒數計時）即可強制切換。";
-"map.live.pending_lock.distant_detail" = "目標距真實位置 >15 km，已被系統 Wi-Fi / 基地台篩選（CLNmeaScreener）攔截。點擊下方一鍵重新整理；開啟飛航模式時請同時於系統「設定 → Wi-Fi」徹底關閉 Wi-Fi（控制中心僅中斷仍會掃描），或搭配防回彈規則使用。";
+"map.live.pending_lock.distant_detail" = "目標距真實位置 >915 km，已被系統 Wi-Fi / 基地台篩選（CLNmeaScreener）攔截。點擊下方一鍵重新整理；開啟飛航模式時請同時於系統「設定 → Wi-Fi」徹底關閉 Wi-Fi（控制中心僅中斷仍會掃描），或搭配防回彈規則使用。";
 "map.live.refresh_button" = "一鍵重新整理定位服務（浮窗指引）";
 "map.live.connecting" = "正在建立本機外設通道並完成 MFi 驗證…";
 "map.live.waking_sub" = "驗證成功，正在自動喚醒系統外設 GPS 訂閱…";
@@ -386,7 +386,7 @@
 "route.status.moving_lap_goal" = "軌跡模擬中 · 第 %d/%d 圈";
 
 /* 遠距離預警與防回彈代理規則 */
-"map.distant.warning" = "距目前真實位置 %@（>15 km），建議使用較長倒數時間或防回彈規則";
+"map.distant.warning" = "距目前真實位置 %@（>915 km），建議使用較長倒數時間或防回彈規則";
 "map.distant.rules_button" = "防回彈規則";
 "settings.refresh_countdown.title" = "重新整理浮窗倒數";
 "settings.refresh_countdown.auto" = "自動 (7s / 18s)";
@@ -398,7 +398,7 @@
 "settings.shortcuts.coord_summary" = "支援直接傳入任意經緯度（WGS-84 或 GCJ-02）連動自動化";
 
 "proxy_rules.title" = "防回彈代理規則";
-"proxy_rules.intro.title" = "穩定鎖定遠距離座標（>15 km）";
+"proxy_rules.intro.title" = "穩定鎖定遠距離座標（>915 km）";
 "proxy_rules.intro.body" = "僅封鎖 Apple 的 gs-loc Wi-Fi/基地台輔助驗證網域，可在不開啟飛航模式的情況下大幅降低遠距離回彈機率。";
 "proxy_rules.format.header" = "規則格式";
 "proxy_rules.format.label" = "代理軟體";

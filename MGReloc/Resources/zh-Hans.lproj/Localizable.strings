@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "系统已确认外设来源（isProducedByAccessory = true），可直接切去任意 App";
 "map.live.waiting_sub.detail" = "MFi 鉴权已通过，但系统尚未订阅外设 GPS。点击下方一键刷新（含悬浮 7 秒倒计时）即可唤醒订阅。";
 "map.live.pending_lock.detail" = "NMEA 已连通，但系统仍在沿用本机缓存定位。点击下方一键刷新（含悬浮 7 秒倒计时）即可 100% 强制切换。";
-"map.live.pending_lock.distant_detail" = "目标距真实位置 >15 km，已被系统 Wi-Fi / 基站筛选（CLNmeaScreener）拦截。点击下方一键刷新；开启飞行模式时请同时在系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会扫描），或配合防回弹规则使用。";
+"map.live.pending_lock.distant_detail" = "目标距真实位置 >915 km，已被系统 Wi-Fi / 基站筛选（CLNmeaScreener）拦截。点击下方一键刷新；开启飞行模式时请同时在系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会扫描），或配合防回弹规则使用。";
 "map.live.refresh_button" = "一键刷新定位服务（浮窗指引）";
 "map.live.connecting" = "正在建立本机外设通道并完成 MFi 鉴权…";
 "map.live.waking_sub" = "鉴权成功，正在自动唤醒系统外设 GPS 订阅…";
@@ -386,7 +386,7 @@
 "route.status.moving_lap_goal" = "轨迹模拟中 · 第 %d/%d 圈";
 
 /* 远距离预警与防回弹代理规则 */
-"map.distant.warning" = "距当前真实位置 %@（>15 km），建议使用更长刷新倒计时或防回弹规则";
+"map.distant.warning" = "距当前真实位置 %@（>915 km），建议使用更长刷新倒计时或防回弹规则";
 "map.distant.rules_button" = "防回弹规则";
 "settings.refresh_countdown.title" = "刷新浮窗倒计时";
 "settings.refresh_countdown.auto" = "自动 (7s / 18s)";
@@ -398,7 +398,7 @@
 "settings.shortcuts.coord_summary" = "支持直接传入任意经纬度（WGS-84 或 GCJ-02）联动自动化";
 
 "proxy_rules.title" = "防回弹代理规则";
-"proxy_rules.intro.title" = "稳定锁定远距离坐标（>15 km）";
+"proxy_rules.intro.title" = "稳定锁定远距离坐标（>915 km）";
 "proxy_rules.intro.body" = "仅屏蔽苹果 gs-loc Wi-Fi/基站辅助校验域名，可在不开启飞行模式的情况下大幅降低远距离回弹概率。";
 "proxy_rules.format.header" = "规则格式";
 "proxy_rules.format.label" = "代理软件";
