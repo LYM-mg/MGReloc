@@ -3,7 +3,7 @@ name: Build and publish IPA
 on:
   push:
     tags:
-      - "v*"
+      - "*"
 
 permissions:
   contents: write
