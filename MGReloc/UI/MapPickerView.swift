@@ -758,6 +758,10 @@ struct MapPickerView: View {
         }
     }
 
+    private var isSuccessHaloActive: Bool {
+        viewModel.snapshot.isRunning && viewModel.injectionPhase == .activeConfirmed
+    }
+
     private var searchCompletionsContent: some View {
         let items = Array(searchCompleter.suggestions.prefix(6).enumerated())
         return VStack(alignment: .leading, spacing: 0) {
@@ -1136,7 +1140,8 @@ struct MapPickerView: View {
                     MGRelocPrimaryButton(
                         title: L10n.tr("map.button.stop_restore"),
                         systemImage: "stop.fill",
-                        gradient: MGRelocTheme.crimsonGradient
+                        gradient: MGRelocTheme.crimsonGradient,
+                        successGlowActive: isSuccessHaloActive
                     ) {
                         showStopConfirm = true
                     }
@@ -1325,7 +1330,8 @@ struct MapPickerView: View {
                     MGRelocPrimaryButton(
                         title: L10n.tr("map.button.stop_restore"),
                         systemImage: "stop.fill",
-                        gradient: MGRelocTheme.crimsonGradient
+                        gradient: MGRelocTheme.crimsonGradient,
+                        successGlowActive: isSuccessHaloActive
                     ) {
                         showStopConfirm = true
                     }
@@ -1829,7 +1835,8 @@ struct MapPickerView: View {
                     MGRelocPrimaryButton(
                         title: L10n.tr("map.button.stop_restore"),
                         systemImage: "stop.fill",
-                        gradient: MGRelocTheme.crimsonGradient
+                        gradient: MGRelocTheme.crimsonGradient,
+                        successGlowActive: isSuccessHaloActive
                     ) {
                         showStopConfirm = true
                     }

@@ -127,7 +127,15 @@ struct MGRelocPrimaryButton: View {
     let systemImage: String
     var gradient: LinearGradient = MGRelocTheme.accentGradient
     var disabled: Bool = false
+    var successGlowActive: Bool = false
     let action: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var glowPulse = false
+
+    private var shouldAnimateGlow: Bool {
+        successGlowActive && !disabled && !reduceMotion
+    }
 
     var body: some View {
         Button {
@@ -152,7 +160,37 @@ struct MGRelocPrimaryButton: View {
             )
             .shadow(color: disabled ? .clear : .black.opacity(0.15), radius: 6, y: 3)
         }
+        .overlay {
+            if shouldAnimateGlow {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .stroke(
+                        LinearGradient(
+                            colors: [
+                                Color.cyan.opacity(0.9),
+                                Color.purple.opacity(0.85),
+                                Color.pink.opacity(0.8),
+                                Color.cyan.opacity(0.9)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 2.2
+                    )
+                    .shadow(color: Color.cyan.opacity(glowPulse ? 0.62 : 0.24), radius: glowPulse ? 16 : 8)
+                    .shadow(color: Color.purple.opacity(glowPulse ? 0.52 : 0.18), radius: glowPulse ? 26 : 12)
+                    .scaleEffect(glowPulse ? 1.03 : 0.985)
+                    .opacity(glowPulse ? 0.95 : 0.58)
+                    .allowsHitTesting(false)
+            }
+        }
         .disabled(disabled)
+        .onAppear {
+            glowPulse = shouldAnimateGlow
+        }
+        .relocOnChange(of: shouldAnimateGlow) { active in
+            glowPulse = active
+        }
+        .animation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true), value: glowPulse)
     }
 }
 
