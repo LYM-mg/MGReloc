@@ -18,7 +18,7 @@
 
 ---
 
-## 停更说明
+## 更新说明
 
 > [!IMPORTANT]
 > **项目来源与致谢**：原项目 [Reukix/Reloc](https://github.com/Reukix/Reloc) 现已停止更新与维护，本项目是在原项目基础上进行的二次修改与优化，在此向原作者表示诚挚感谢。
@@ -33,6 +33,28 @@
 **MGReloc** 是一款运行在 iPhone 与 iPad 本机的外设级定位模拟应用。应用直接通过系统 `CoreAccessories` 在本机创建虚拟外设连接与 iAP2 端点，完成 iAP2 链路同步、MFi-v3 鉴权及 NMEA-0183（`$GPGGA` / `$GPRMC`）报文流式下发，使系统以标准外设 GPS 身份接收实时坐标。
 
 **无需实体外设、无需电脑、无需设备配对文件、无需代理回环、VPN 或依赖 Wi-Fi**，蜂窝网络下同样可单机完成定位注入。
+
+---
+
+## 去哪下载
+
+项目在 GitHub 上，仓库和发布页在下面。装的话去 Releases 拿现成的 MGReloc.ipa，约 4.7 MB，不用自己编译。
+  - 项目地址：https://github.com/LYM-mg/MGReloc
+  - 发布页：https://github.com/LYM-mg/MGReloc/releases
+
+---
+
+## 怎么装
+<div align="center">
+  <img src="docs/howtoinstall.png" alt="MGReloc Icon" width="610" height="610" />
+</div>
+
+
+参考文章：
+- 小巨魔 详细使用教程：不连接电脑，在 iPhone 上安装 SideStore和LiveContainer
+  - https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q 
+- 从开启开发者模式、本地配对、登录 Apple ID 签名、安装 LiveContainer、验证 JIT-Less 免越狱运行，到最后用 Clash 回环 + 苹果快捷指令每天自动续签，全部在手机上一次搞定
+  - https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9U
 
 ---
 

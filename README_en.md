@@ -18,7 +18,7 @@
 
 ---
 
-## Project Status
+## Project Update
 
 > [!IMPORTANT]
 > **Project origin and thanks:** The original project [Reukix/Reloc](https://github.com/Reukix/Reloc) is no longer updated or maintained. MGReloc is a modified and improved version based on that project, and we sincerely thank its original author.
@@ -35,6 +35,28 @@
 
 ---
 
+## Where to Download
+
+MGReloc is hosted on GitHub. Download the ready-to-install `MGReloc.ipa` (about 4.7 MB) from the Releases page; there is no need to build it yourself.
+
+- Project page: https://github.com/LYM-mg/MGReloc
+- Releases: https://github.com/LYM-mg/MGReloc/releases
+
+---
+
+## Installation Guide
+
+<div align="center">
+  <img src="docs/howtoinstall.png" alt="MGReloc installation guide" width="610" height="610" />
+</div>
+
+Reference tutorials:
+
+- Detailed guide to installing SideStore and LiveContainer on iPhone without a computer: https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
+- An on-device walkthrough covering Developer Mode, local pairing, Apple ID signing, LiveContainer, JIT-less setup, and automatic daily renewal with Clash loopback and Apple Shortcuts: https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9U
+
+---
+
 ## Key Features
 
 | Module | Capabilities |
@@ -43,7 +65,7 @@
 | **Route Simulation** | Supports **Road Routing** (multi-waypoint road snapping with long-press drag adjustment), **Freehand Drawing** (single-finger track/park loop drawing with automatic smooth loop closure), and **GPX Import/Export** (GPX 1.0/1.1), plus **Mid-Route Start** (drag start progress slider to launch anywhere along a route); includes 4 presets (Walk / Run / Cycle / Drive), live speed control with **pace (`min/km`) display**, realistic pace fluctuation & corner deceleration, optional **brief traffic-light/rest stops**, Single / Round Trip / Closed Loop modes, and **auto-stop by target distance or lap count** |
 | **Virtual Joystick** | Dedicated **360° floating virtual joystick** free-roam mode with real-time steering, 4 speed presets plus continuous speed adjustment, and **heading-locked auto-cruise** (continues moving steadily in the locked direction even in the background) |
 | **Multi-Source Maps & Datum** | Defaults to native **Apple Maps (`MapKit`)** with accurate Mainland China polygon GCJ-02 ↔ WGS-84 bidirectional correction (zero shift in HK/MO/TW and overseas); includes API-key-free pure WGS-84 tile maps (**Esri Global Street / OpenStreetMap / Esri Global Satellite**); optional ±0.6 m natural micro-jitter and toggleable Dynamic Island / status bar background indicator |
-| **On-Device Channel & Anti-Snapback** | Automatic exponential-backoff reconnection on local virtual accessory disconnects; **1-Tap Refresh Location Services** (floating PiP countdown with Auto 7s/18s or custom 7s/15s/30s); built-in safe anti-snapback proxy rules for Surge / Shadowrocket / Loon / Clash / Quantumult X (blocks only `gs-loc`, keeping Apple Maps & search intact) |
+| **On-Device Channel & Anti-Snapback** | Automatic exponential-backoff reconnection on local virtual accessory disconnects; **1-Tap Refresh Location Services** (floating PiP countdown with Auto 7s/18s or custom 7s/15s/30s); built-in safe anti-snapback proxy rules for Surge / Shadowrocket / Loon / Clash (blocks only `gs-loc`, keeping Apple Maps & search intact) |
 | **Long-Running Background Keep-Alive** | Pure native background location mode (no silent audio conflicts or extra power drain), event-driven low-wakeup loop, monotonic clocks immune to wall-clock adjustments, and automatic recovery from transient disconnects or unexpected unsubscriptions |
 | **Shortcuts & Automation** | 4 native iOS **Apple Shortcuts (App Intents)**: **Start Virtual Location**, **Start Saved Route**, **Start Location at Coordinates** (WGS-84 / GCJ-02), and **Stop Virtual Location** (all with optional PiP refresh guide toggle); also supports `MGReloc://start`, `MGReloc://route`, `MGReloc://favorite`, and `MGReloc://stop` URL schemes |
 | **Data & Diagnostics** | Saved places with **group tags, keyword search, and full editing (coordinates / altitude / notes)**; **JSON full-library backup/migration with deduplicated merge import**; 6 built-in UI languages (EN / zh-Hans / zh-Hant / JA / KO / AR with full RTL layout); live `CoMGRelocation` telemetry dashboard and protocol logs |
