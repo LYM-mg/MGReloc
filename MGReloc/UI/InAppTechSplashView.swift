@@ -70,6 +70,12 @@ struct InAppTechSplashView: View {
                         .font(.system(size: 96, weight: .semibold))
                         .foregroundStyle(theme.neonColor)
                         .shadow(color: theme.neonColor.opacity(0.55), radius: 22)
+                    
+                    Image("LaunchMark")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 170, height: 170)
+                        .shadow(color: theme.neonColor.opacity(0.45), radius: 22)
 
                     VStack(spacing: 8) {
                         Text("MGReloc")
