@@ -760,7 +760,7 @@ struct MapPickerView: View {
         }
     }
 
-    private var isSuccessHaloActive: Bool {
+    private var isSuccessRippleActive: Bool {
         viewModel.snapshot.isRunning && viewModel.injectionPhase == .activeConfirmed
     }
 
@@ -1143,7 +1143,7 @@ struct MapPickerView: View {
                         title: L10n.tr("map.button.stop_restore"),
                         systemImage: "stop.fill",
                         gradient: MGRelocTheme.crimsonGradient,
-                        successGlowActive: isSuccessHaloActive
+                        successRippleActive: isSuccessRippleActive
                     ) {
                         showStopConfirm = true
                     }
@@ -1333,7 +1333,7 @@ struct MapPickerView: View {
                         title: L10n.tr("map.button.stop_restore"),
                         systemImage: "stop.fill",
                         gradient: MGRelocTheme.crimsonGradient,
-                        successGlowActive: isSuccessHaloActive
+                        successRippleActive: isSuccessRippleActive
                     ) {
                         showStopConfirm = true
                     }
@@ -1838,7 +1838,7 @@ struct MapPickerView: View {
                         title: L10n.tr("map.button.stop_restore"),
                         systemImage: "stop.fill",
                         gradient: MGRelocTheme.crimsonGradient,
-                        successGlowActive: isSuccessHaloActive
+                        successRippleActive: isSuccessRippleActive
                     ) {
                         showStopConfirm = true
                     }

@@ -127,14 +127,14 @@ struct MGRelocPrimaryButton: View {
     let systemImage: String
     var gradient: LinearGradient = MGRelocTheme.accentGradient
     var disabled: Bool = false
-    var successGlowActive: Bool = false
+    var successRippleActive: Bool = false
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var glowPulse = false
+    @State private var ripplePulse = false
 
-    private var shouldAnimateGlow: Bool {
-        successGlowActive && !disabled && !reduceMotion
+    private var shouldAnimateRipple: Bool {
+        successRippleActive && !disabled && !reduceMotion
     }
 
     var body: some View {
@@ -161,36 +161,38 @@ struct MGRelocPrimaryButton: View {
             .shadow(color: disabled ? .clear : .black.opacity(0.15), radius: 6, y: 3)
         }
         .overlay {
-            if shouldAnimateGlow {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(
-                        LinearGradient(
-                            colors: [
-                                Color.cyan.opacity(0.9),
-                                Color.purple.opacity(0.85),
-                                Color.pink.opacity(0.8),
-                                Color.cyan.opacity(0.9)
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 2.2
-                    )
-                    .shadow(color: Color.cyan.opacity(glowPulse ? 0.62 : 0.24), radius: glowPulse ? 16 : 8)
-                    .shadow(color: Color.purple.opacity(glowPulse ? 0.52 : 0.18), radius: glowPulse ? 26 : 12)
-                    .scaleEffect(glowPulse ? 1.03 : 0.985)
-                    .opacity(glowPulse ? 0.95 : 0.58)
-                    .allowsHitTesting(false)
+            if shouldAnimateRipple {
+                ZStack {
+                    ForEach(0..<3, id: \.self) { index in
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .stroke(MGRelocTheme.emerald.opacity(0.72), lineWidth: 1.8)
+                            .scaleEffect(ripplePulse ? 1.58 : 0.98)
+                            .opacity(ripplePulse ? 0 : 0.68)
+                            .animation(
+                                .easeOut(duration: 1.8)
+                                    .delay(Double(index) * 0.58)
+                                    .repeatForever(autoreverses: false),
+                                value: ripplePulse
+                            )
+                    }
+                }
+                .allowsHitTesting(false)
             }
         }
         .disabled(disabled)
         .onAppear {
-            glowPulse = shouldAnimateGlow
+            ripplePulse = false
+            DispatchQueue.main.async {
+                ripplePulse = shouldAnimateRipple
+            }
         }
-        .relocOnChange(of: shouldAnimateGlow) { active in
-            glowPulse = active
+        .relocOnChange(of: shouldAnimateRipple) { active in
+            ripplePulse = false
+            guard active else { return }
+            DispatchQueue.main.async {
+                ripplePulse = active
+            }
         }
-        .animation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true), value: glowPulse)
     }
 }
 
