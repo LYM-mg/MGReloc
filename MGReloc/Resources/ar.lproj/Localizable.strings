@@ -234,6 +234,14 @@
 /* Backup & Migration (JSON) */
 "settings.section.backup" = "النسخ الاحتياطي والترحيل";
 "settings.backup.footer" = "صدّر جميع الأماكن والمسارات المحفوظة كنسخة احتياطية JSON لنقل الجهاز أو المشاركة. يدمج الاستيراد العناصر بأمان دون تكرار؛ يمكنك أيضًا استيراد مسارات GPX مباشرة هنا.";
+
+/* الموقع التقني وإصدارات IPA */
+"settings.section.links" = "الموقع التقني وإصدارات IPA";
+"settings.links.footer" = "زر الموقع التقني للاطلاع على معلومات المشروع ومصدره، أو افتح صفحة الإصدارات لمعرفة أحدث ملفات IPA وتنزيلها.";
+"settings.link.website.title" = "الموقع التقني";
+"settings.link.website.subtitle" = "صفحة المشروع والمصدر والوثائق التقنية";
+"settings.link.releases.title" = "إصدارات IPA";
+"settings.link.releases.subtitle" = "استعراض ملفات IPA المنشورة وتنزيلها";
 "backup.action.export" = "تصدير الأماكن والمسارات (JSON)";
 "backup.action.import" = "استيراد نسخة احتياطية (JSON)";
 "backup.action.import_any" = "استيراد نسخة احتياطية أو GPX";

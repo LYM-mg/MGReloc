@@ -234,6 +234,14 @@
 /* Backup & Migration (JSON) */
 "settings.section.backup" = "Backup & Migration";
 "settings.backup.footer" = "Export all saved places and routes as a JSON backup for device transfer or sharing. Importing merges items safely without duplicates; you can also import GPX tracks directly here.";
+
+/* Technical Website & IPA Releases */
+"settings.section.links" = "Technical Website & IPA Releases";
+"settings.links.footer" = "Visit the project homepage for technical information and source code, or browse Releases to find the latest IPA builds.";
+"settings.link.website.title" = "Technical Website";
+"settings.link.website.subtitle" = "Project homepage, source code, and documentation";
+"settings.link.releases.title" = "IPA Releases";
+"settings.link.releases.subtitle" = "Browse and download published IPA versions";
 "backup.action.export" = "Export Places & Routes (JSON)";
 "backup.action.import" = "Import Backup (JSON)";
 "backup.action.import_any" = "Import Backup or GPX";

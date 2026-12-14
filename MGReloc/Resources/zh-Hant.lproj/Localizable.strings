@@ -234,6 +234,14 @@
 /* 資料備份與遷移 (JSON) */
 "settings.section.backup" = "資料備份與遷移";
 "settings.backup.footer" = "可將全部收藏地點與常用路線匯出為 JSON 備份，方便換機還原、備份或分享；匯入時會自動去重合併且不覆蓋現有資料，也支援直接匯入 GPX 軌跡檔。";
+
+/* 技術官網與 IPA 發布版本 */
+"settings.section.links" = "技術官網與 IPA 發布版本";
+"settings.links.footer" = "前往技術官網了解專案與原始碼，或前往發佈頁面查看並下載最新 IPA。";
+"settings.link.website.title" = "技術官網";
+"settings.link.website.subtitle" = "專案首頁、原始碼與技術文件";
+"settings.link.releases.title" = "IPA 發布版本";
+"settings.link.releases.subtitle" = "查看並下載已發布的 IPA 版本";
 "backup.action.export" = "匯出收藏與路線（JSON 備份）";
 "backup.action.import" = "匯入備份（JSON）";
 "backup.action.import_any" = "匯入備份或 GPX 檔案";

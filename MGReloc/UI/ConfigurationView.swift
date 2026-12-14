@@ -369,6 +369,64 @@ struct ConfigurationView: View {
                 } footer: {
                     Text(L10n.tr("settings.backup.footer"))
                 }
+
+                Section {
+                    Button {
+                        MGRelocTheme.hapticLight()
+                        if let url = URL(string: "https://github.com/LYM-mg/MGReloc") {
+                            openURL(url)
+                        }
+                    } label: {
+                        HStack {
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L10n.tr("settings.link.website.title"))
+                                        .foregroundStyle(.primary)
+                                    Text(L10n.tr("settings.link.website.subtitle"))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            } icon: {
+                                SettingsIconBadge(systemName: "globe", color: MGRelocTheme.accent)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.forward")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .tint(.primary)
+
+                    Button {
+                        MGRelocTheme.hapticLight()
+                        if let url = URL(string: "https://github.com/LYM-mg/MGReloc/releases") {
+                            openURL(url)
+                        }
+                    } label: {
+                        HStack {
+                            Label {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(L10n.tr("settings.link.releases.title"))
+                                        .foregroundStyle(.primary)
+                                    Text(L10n.tr("settings.link.releases.subtitle"))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            } icon: {
+                                SettingsIconBadge(systemName: "shippingbox.fill", color: MGRelocTheme.emerald)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.up.forward")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                    }
+                    .tint(.primary)
+                } header: {
+                    Text(L10n.tr("settings.section.links"))
+                } footer: {
+                    Text(L10n.tr("settings.links.footer"))
+                }
             }
             .navigationTitle(L10n.tr("settings.title"))
             .navigationBarTitleDisplayMode(.inline)

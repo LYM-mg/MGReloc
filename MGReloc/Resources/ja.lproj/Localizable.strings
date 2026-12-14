@@ -234,6 +234,14 @@
 /* Backup & Migration (JSON) */
 "settings.section.backup" = "バックアップと移行";
 "settings.backup.footer" = "保存済みの場所とルートをすべてJSON形式で書き出し、機種変更や共有に利用できます。読み込み時は重複を自動で除外して安全に統合します。GPXファイルの読み込みにも対応しています。";
+
+/* 技術サイトとIPAリリース */
+"settings.section.links" = "技術サイトとIPAリリース";
+"settings.links.footer" = "技術情報やソースコードはプロジェクトサイトで、最新のIPAはリリースページで確認・ダウンロードできます。";
+"settings.link.website.title" = "技術サイト";
+"settings.link.website.subtitle" = "プロジェクト概要・ソースコード・技術資料";
+"settings.link.releases.title" = "IPAリリース";
+"settings.link.releases.subtitle" = "公開済みのIPAを確認・ダウンロード";
 "backup.action.export" = "場所とルートを書き出す（JSON）";
 "backup.action.import" = "バックアップを読み込む（JSON）";
 "backup.action.import_any" = "バックアップ／GPXを読み込む";

@@ -234,6 +234,14 @@
 /* Backup & Migration (JSON) */
 "settings.section.backup" = "数据备份与迁移";
 "settings.backup.footer" = "可将全部收藏地点与常用路线导出为 JSON 备份，便于换机恢复、备份或分享；导入时自动去重合并，不会覆盖现有数据，也支持直接导入 GPX 轨迹文件。";
+
+/* 技术官网与 IPA 发布版本 */
+"settings.section.links" = "技术官网与 IPA 发布版本";
+"settings.links.footer" = "访问技术官网了解项目与源代码，或前往发布页面查看并下载最新 IPA。";
+"settings.link.website.title" = "技术官网";
+"settings.link.website.subtitle" = "项目主页、源代码与技术文档";
+"settings.link.releases.title" = "IPA 发布版本";
+"settings.link.releases.subtitle" = "查看并下载已发布的 IPA 版本";
 "backup.action.export" = "导出收藏与路线（JSON 备份）";
 "backup.action.import" = "导入备份（JSON）";
 "backup.action.import_any" = "导入备份或 GPX 文件";

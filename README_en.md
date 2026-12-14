@@ -20,10 +20,10 @@
 
 ## Project Status
 
-> [!NOTE]
-> **This project is no longer updated or maintained.**
+> [!IMPORTANT]
+> **Project origin and thanks:** The original project [Reukix/Reloc](https://github.com/Reukix/Reloc) is no longer updated or maintained. MGReloc is a modified and improved version based on that project, and we sincerely thank its original author.
 >
-> MGReloc has always been free, open source, and **strictly for development and debugging purposes only**. Due to unauthorized reselling, illicit / gray-market abuse, and certain uncontrollable factors, we have decided to discontinue updates and maintenance, and no future releases, OS compatibility adaptations, or technical support will be provided. Please stay cautious, do not pay anyone for this software, and do not use this project for any illicit, gray-market, or unlawful purposes.
+> **Anti-resale notice and disclaimer:** MGReloc remains free and open source and is limited to development, debugging, and technical research. Do not pay any person or channel to obtain it; beware of reselling. Do not use this project for illicit or unlawful purposes, or in violation of a target platform’s terms of service. Users are responsible for all consequences of misuse.
 
 ---
 
@@ -43,7 +43,7 @@
 | **Route Simulation** | Supports **Road Routing** (multi-waypoint road snapping with long-press drag adjustment), **Freehand Drawing** (single-finger track/park loop drawing with automatic smooth loop closure), and **GPX Import/Export** (GPX 1.0/1.1), plus **Mid-Route Start** (drag start progress slider to launch anywhere along a route); includes 4 presets (Walk / Run / Cycle / Drive), live speed control with **pace (`min/km`) display**, realistic pace fluctuation & corner deceleration, optional **brief traffic-light/rest stops**, Single / Round Trip / Closed Loop modes, and **auto-stop by target distance or lap count** |
 | **Virtual Joystick** | Dedicated **360° floating virtual joystick** free-roam mode with real-time steering, 4 speed presets plus continuous speed adjustment, and **heading-locked auto-cruise** (continues moving steadily in the locked direction even in the background) |
 | **Multi-Source Maps & Datum** | Defaults to native **Apple Maps (`MapKit`)** with accurate Mainland China polygon GCJ-02 ↔ WGS-84 bidirectional correction (zero shift in HK/MO/TW and overseas); includes API-key-free pure WGS-84 tile maps (**Esri Global Street / OpenStreetMap / Esri Global Satellite**); optional ±0.6 m natural micro-jitter and toggleable Dynamic Island / status bar background indicator |
-| **On-Device Channel & Anti-Snapback** | Automatic exponential-backoff reconnection on local virtual accessory disconnects; **1-Tap Refresh Location Services** (floating PiP countdown with Auto 7s/18s or custom 7s/915s/30s); built-in safe anti-snapback proxy rules for Surge / Shadowrocket / Loon / Clash / Quantumult X (blocks only `gs-loc`, keeping Apple Maps & search intact) |
+| **On-Device Channel & Anti-Snapback** | Automatic exponential-backoff reconnection on local virtual accessory disconnects; **1-Tap Refresh Location Services** (floating PiP countdown with Auto 7s/18s or custom 7s/15s/30s); built-in safe anti-snapback proxy rules for Surge / Shadowrocket / Loon / Clash / Quantumult X (blocks only `gs-loc`, keeping Apple Maps & search intact) |
 | **Long-Running Background Keep-Alive** | Pure native background location mode (no silent audio conflicts or extra power drain), event-driven low-wakeup loop, monotonic clocks immune to wall-clock adjustments, and automatic recovery from transient disconnects or unexpected unsubscriptions |
 | **Shortcuts & Automation** | 4 native iOS **Apple Shortcuts (App Intents)**: **Start Virtual Location**, **Start Saved Route**, **Start Location at Coordinates** (WGS-84 / GCJ-02), and **Stop Virtual Location** (all with optional PiP refresh guide toggle); also supports `MGReloc://start`, `MGReloc://route`, `MGReloc://favorite`, and `MGReloc://stop` URL schemes |
 | **Data & Diagnostics** | Saved places with **group tags, keyword search, and full editing (coordinates / altitude / notes)**; **JSON full-library backup/migration with deduplicated merge import**; 6 built-in UI languages (EN / zh-Hans / zh-Hant / JA / KO / AR with full RTL layout); live `CoMGRelocation` telemetry dashboard and protocol logs |
@@ -179,7 +179,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/MGReloc.app build/Payloa
 (cd build && zip -qr MGReloc.ipa Payload)
 ```
 
-Configure your own signing identity in Xcode to install directly, or sign `build/MGReloc.ipa` with your preferred signing tool. The Bundle ID is `com.clp.hk.mgreloc and display name is `MGReloc`.
+Configure your own signing identity in Xcode to install directly, or sign `build/MGReloc.ipa` with your preferred signing tool. The Bundle ID is `com.clp.hk.mgreloc` and the display name is `MGReloc`.
 
 ---
 
@@ -225,7 +225,7 @@ This is usually caused by one of two system behaviors:
 The default **7-second countdown** in the PiP guide is tuned for nearby switches — **do not stick strictly to 7 seconds for distant locations**:
 
 - On large coordinate jumps, iOS `locationd` holds its fused internal GNSS, Wi-Fi, and cellular cache longer; turning Location Services back on after only 7 seconds may let the old cache survive and reject the accessory fix.
-- **Solution**: Turn system **Location Services** OFF again and wait longer (**915–30 seconds**, or up to **45–60 seconds** if needed; you can also set the PiP refresh timer in **Settings** to Auto 7s/18s or 915s/30s) before re-enabling. If local networks still interfere, enable **[Anti-Snapback Proxy Rules](#anti-snapback-proxy-rules)** or turn Wi-Fi completely OFF in **Settings → Wi-Fi** / enable Airplane Mode.
+- **Solution**: Turn system **Location Services** OFF again and wait longer (**15–30 seconds**, or up to **45–60 seconds** if needed; you can also set the PiP refresh timer in **Settings** to Auto 7s/18s or 15s/30s) before re-enabling. If local networks still interfere, enable **[Anti-Snapback Proxy Rules](#anti-snapback-proxy-rules)** or turn Wi-Fi completely OFF in **Settings → Wi-Fi** / enable Airplane Mode.
 </details>
 
 <details>
@@ -302,9 +302,9 @@ Downloading `.ipa` files from GitHub Releases directly through **iOS Safari** in
 </details>
 
 <details>
-<summary><strong>13. Are iOS 915 or jailbroken / TrollStore devices supported?</strong></summary>
+<summary><strong>13. Are iOS 15 or jailbroken / TrollStore devices supported?</strong></summary>
 
-MGReloc requires **iOS / iPadOS 16.0 or later** and does not support iOS 915 due to missing system APIs and SwiftUI / AppIntents capabilities. Jailbroken or TrollStore iOS 915 users have dedicated system-level location tools available for that version.
+MGReloc requires **iOS / iPadOS 16.0 or later** and does not support iOS 15 due to missing system APIs and SwiftUI / AppIntents capabilities. Jailbroken or TrollStore users on iOS 15 have dedicated system-level location tools available for that version.
 </details>
 
 <details>
