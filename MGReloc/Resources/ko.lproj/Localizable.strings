@@ -101,6 +101,8 @@
 "map.stop_confirm.title" = "가상 위치를 중지하고 실제 위치로 복원할까요?";
 "map.stop_confirm.button" = "중지 및 복원";
 "map.stop_confirm.message" = "중지하면 iOS가 기기의 실제 GPS 위치로 전환합니다.";
+"floating.location.active" = "위치 시뮬레이션 작동 중";
+"floating.location.restore_hint" = "탭하여 중지하고 실제 위치로 복원";
 
 "map.permission.denied" = "위치 권한이 꺼져 있어 외장 GPS 구독을 시작할 수 없습니다.";
 "map.permission.reduced" = "'정확한 위치'가 꺼져 있어 외장 GPS가 잠기지 않거나 오차가 발생할 수 있습니다.";

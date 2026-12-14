@@ -101,6 +101,8 @@
 "map.stop_confirm.title" = "シミュレーションを停止して本来の位置に戻しますか？";
 "map.stop_confirm.button" = "停止して復元";
 "map.stop_confirm.message" = "停止すると、iOSは端末の本来のGPS位置情報に切り替わります。";
+"floating.location.active" = "位置情報が有効です";
+"floating.location.restore_hint" = "タップして停止し、本来の位置に戻す";
 
 "map.permission.denied" = "位置情報の権限がオフのため、アクセサリ購読を開始できません。";
 "map.permission.reduced" = "「正確な位置情報」がオフのため、アクセサリGPSがロックできない、またはずれる場合があります。";

@@ -36,6 +36,7 @@ struct ContentView: View {
     @AppStorage("ui.splash.lastBucket") private var lastShownSplashBucket = -1
     @State private var activeSplashTheme: InAppTechSplashTheme = .theme(for: Date())
     @State private var isSplashVisible = false
+    @State private var showFloatingRestoreConfirm = false
 
     var body: some View {
         TabView(selection: $viewModel.selectedTab) {
@@ -65,6 +66,28 @@ struct ContentView: View {
                 .transition(.opacity)
                 .zIndex(1)
             }
+        }
+        .overlay {
+            if viewModel.snapshot.isRunning && viewModel.isAccessoryLocationConfirmed && !isSplashVisible {
+                ActiveLocationFloatingControl {
+                    MGRelocTheme.hapticMedium()
+                    showFloatingRestoreConfirm = true
+                }
+                .zIndex(2)
+            }
+        }
+        .confirmationDialog(
+            L10n.tr("map.stop_confirm.title"),
+            isPresented: $showFloatingRestoreConfirm,
+            titleVisibility: .visible
+        ) {
+            Button(L10n.tr("map.stop_confirm.button"), role: .destructive) {
+                MGRelocTheme.hapticMedium()
+                viewModel.stopAndRestore()
+            }
+            Button(L10n.tr("common.cancel"), role: .cancel) {}
+        } message: {
+            Text(L10n.tr("map.stop_confirm.message"))
         }
         .animation(.easeInOut(duration: 0.2), value: isSplashVisible)
         .onAppear {
@@ -98,5 +121,81 @@ struct ContentView: View {
         guard bucket != lastShownSplashBucket, !isSplashVisible else { return }
         lastShownSplashBucket = bucket
         isSplashVisible = true
+    }
+}
+
+private struct ActiveLocationFloatingControl: View {
+    let action: () -> Void
+
+    @GestureState private var dragTranslation: CGSize = .zero
+    @State private var savedCenter: CGPoint?
+
+    var body: some View {
+        GeometryReader { proxy in
+            let size = proxy.size
+            let defaultCenter = CGPoint(x: size.width - 128, y: size.height * 0.4)
+            let center = savedCenter ?? defaultCenter
+            let displayCenter = CGPoint(
+                x: center.x + dragTranslation.width,
+                y: center.y + dragTranslation.height
+            )
+
+            Button(action: action) {
+                HStack(spacing: 9) {
+                    ZStack {
+                        Circle()
+                            .fill(MGRelocTheme.emerald.opacity(0.18))
+                            .frame(width: 34, height: 34)
+                        Image(systemName: "location.fill")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(MGRelocTheme.emerald)
+                    }
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.tr("floating.location.active"))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.primary)
+                        Text(L10n.tr("floating.location.restore_hint"))
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Image(systemName: "arrow.uturn.backward")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(MGRelocTheme.crimson)
+                        .padding(.leading, 2)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 9)
+                .background(.regularMaterial, in: Capsule())
+                .overlay {
+                    Capsule()
+                        .strokeBorder(MGRelocTheme.emerald.opacity(0.35), lineWidth: 1)
+                }
+                .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 7)
+                .fixedSize()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L10n.tr("floating.location.active"))
+            .accessibilityHint(L10n.tr("floating.location.restore_hint"))
+            .position(displayCenter)
+            .gesture(
+                DragGesture(minimumDistance: 6, coordinateSpace: .global)
+                    .updating($dragTranslation) { value, state, transaction in
+                        state = value.translation
+                        transaction.animation = nil
+                    }
+                    .onEnded { value in
+                        let next = CGPoint(
+                            x: center.x + value.translation.width,
+                            y: center.y + value.translation.height
+                        )
+                        savedCenter = CGPoint(
+                            x: min(max(next.x, 120), max(120, size.width - 120)),
+                            y: min(max(next.y, 64), max(64, size.height - 64))
+                        )
+                    }
+            )
+        }
     }
 }

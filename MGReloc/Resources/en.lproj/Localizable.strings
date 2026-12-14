@@ -101,6 +101,8 @@
 "map.stop_confirm.title" = "Stop simulation and restore real location?";
 "map.stop_confirm.button" = "Stop & Restore";
 "map.stop_confirm.message" = "After stopping, iOS will switch back to your device's real GPS location.";
+"floating.location.active" = "Location Active";
+"floating.location.restore_hint" = "Tap to stop and restore your real location";
 
 "map.permission.denied" = "Location permission is off; cannot trigger accessory subscription.";
 "map.permission.reduced" = "Precise Location is off; accessory GPS may fail to lock or drift.";

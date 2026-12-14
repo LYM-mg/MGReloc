@@ -101,6 +101,8 @@
 "map.stop_confirm.title" = "停止定位並恢復真實位置？";
 "map.stop_confirm.button" = "停止並恢復";
 "map.stop_confirm.message" = "停止後系統將逐步切回本機真實 GPS 位置。";
+"floating.location.active" = "定位已生效";
+"floating.location.restore_hint" = "點按浮動視窗，停止並恢復真實定位";
 
 "map.permission.denied" = "未開啟定位權限，無法自動觸發外設訂閱";
 "map.permission.reduced" = "未開啟「準確位置」，可能導致外設 GPS 無法鎖定或偏移";

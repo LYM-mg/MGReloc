@@ -101,6 +101,8 @@
 "map.stop_confirm.title" = "إيقاف المحاكاة واستعادة الموقع الحقيقي؟";
 "map.stop_confirm.button" = "إيقاف واستعادة";
 "map.stop_confirm.message" = "بعد الإيقاف، سيعود iOS إلى موقع GPS الحقيقي لجهازك.";
+"floating.location.active" = "الموقع الافتراضي نشط";
+"floating.location.restore_hint" = "اضغط للإيقاف واستعادة موقعك الحقيقي";
 
 "map.permission.denied" = "صلاحية الموقع معطلة؛ لا يمكن تفعيل اشتراك الإكسسوار.";
 "map.permission.reduced" = "الموقع الدقيق معطل؛ قد يفشل GPS الإكسسوار في القفل أو ينجرف.";
