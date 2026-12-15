@@ -3244,7 +3244,7 @@ public final class MGRelocViewModel: ObservableObject {
         start(mode: .send)
     }
 
-    /// Loads and starts a saved route by ID or name (used by App Intents and `reloc://route`).
+    /// Loads and starts a saved route by ID or name (used by App Intents and `MGReloc://route`).
     @discardableResult
     public func startSavedRouteFromShortcut(
         routeID: String? = nil,
@@ -3295,12 +3295,12 @@ public final class MGRelocViewModel: ObservableObject {
     }
 
     /// Handles incoming `.gpx` / `.json` backup files (from Files / AirDrop / "Open in MGReloc") as well as
-    /// `reloc://` URL commands:
-    /// - `reloc://start?lat=...&lon=...&alt=...&name=...&gcj02=0|1&refresh=0|1`
-    /// - `reloc://route?id=...&name=...&speed=...&refresh=0|1`
-    /// - `reloc://favorite?id=...&name=...&refresh=0|1`
-    /// - `reloc://stop?refresh=0|1`
-    /// - `reloc://refresh`
+    /// `MGReloc://` URL commands:
+    /// - `MGReloc://start?lat=...&lon=...&alt=...&name=...&gcj02=0|1&refresh=0|1`
+    /// - `MGReloc://route?id=...&name=...&speed=...&refresh=0|1`
+    /// - `MGReloc://favorite?id=...&name=...&refresh=0|1`
+    /// - `MGReloc://stop?refresh=0|1`
+    /// - `MGReloc://refresh`
     public func handleIncomingURL(_ url: URL) {
         if url.isFileURL {
             Task { @MainActor [weak self] in
@@ -3308,7 +3308,7 @@ public final class MGRelocViewModel: ObservableObject {
             }
             return
         }
-        guard url.scheme?.lowercased() == "reloc" else { return }
+        guard url.scheme?.lowercased() == "mgreloc" else { return }
         let action = (url.host ?? "").lowercased()
         let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
         let queryItems = components?.queryItems ?? []

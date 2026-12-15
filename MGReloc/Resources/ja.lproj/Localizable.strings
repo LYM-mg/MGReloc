@@ -96,7 +96,7 @@
 "map.altitude.value" = "標高 %.1fm";
 
 "map.interrupted.title" = "前回のセッションが中断されました";
-"map.interrupted.subtitle" = "前回の位置を再開：%@";
+"map.interrupted.subtitle" = "前回のセッションは予期せず中断しました。「復元」をタップして保存済みの位置に戻ります：%@";
 
 "map.stop_confirm.title" = "シミュレーションを停止して本来の位置に戻しますか？";
 "map.stop_confirm.button" = "停止して復元";
@@ -108,6 +108,7 @@
 "map.permission.reduced" = "「正確な位置情報」がオフのため、アクセサリGPSがロックできない、またはずれる場合があります。";
 "map.restored.notice" = "端末の本来のGPS位置情報に戻りました";
 "map.last_error" = "直前のエラー：%@";
+"map.last_error.guidance" = "iPhone のロックを解除して再試行してください。繰り返し発生する場合は、セッションを停止してプロトコルログを確認してから再接続してください。";
 
 "map.button.update_location" = "この位置に更新";
 "map.button.stop_restore" = "停止して復元";
@@ -332,7 +333,7 @@
 "pip.settings_path_hint" = "経路: 設定 > プライバシーとセキュリティ > 位置情報サービス";
 
 /* Errors */
-"error.mfi_unavailable" = "内蔵のアクセサリ認証コンポーネントを利用できません。アプリを再インストールしてください。";
+"error.mfi_unavailable" = "このビルドには有効な MFi 認証資格情報がないため、アクセサリ位置情報を開始できません。完全な公式ビルドを再インストールしてください。ソースからビルドする場合は、必要な証明書と identity ファイルを含めてください。";
 "error.virtual.no_framework" = "このiOSバージョンではCoreAccessoriesを読み込めません。";
 "error.virtual.no_client" = "このiOSバージョンでは互換性のあるACCTransportClientが見つかりません。";
 "error.virtual.incompatible_abi" = "仮想アクセサリのインターフェースに互換性がありません：%@";

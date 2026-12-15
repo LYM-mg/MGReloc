@@ -148,14 +148,14 @@ struct MGRelocPrimaryButton: View {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .minimumScaleFactor(0.82)
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 8)
             .padding(.vertical, 12)
             .background(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                Capsule()
                     .fill(disabled ? LinearGradient(colors: [.gray.opacity(0.45), .gray.opacity(0.45)], startPoint: .top, endPoint: .bottom) : gradient)
             )
             .shadow(color: disabled ? .clear : .black.opacity(0.15), radius: 6, y: 3)
@@ -163,18 +163,21 @@ struct MGRelocPrimaryButton: View {
         .overlay {
             if shouldAnimateRipple {
                 ZStack {
-                    ForEach(0..<3, id: \.self) { index in
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .stroke(MGRelocTheme.emerald.opacity(0.72), lineWidth: 1.8)
-                            .scaleEffect(ripplePulse ? 1.58 : 0.98)
-                            .opacity(ripplePulse ? 0 : 0.68)
-                            .animation(
-                                .easeOut(duration: 1.8)
-                                    .delay(Double(index) * 0.58)
-                                    .repeatForever(autoreverses: false),
-                                value: ripplePulse
-                            )
-                    }
+                    Capsule()
+                        .strokeBorder(
+                            disabled
+                            ? .clear
+                            : MGRelocTheme.crimson.opacity(0.42),
+                            lineWidth: 1.8
+                        )
+                        .scaleEffect(ripplePulse ? 1.18 : 1.0)
+                        .opacity(ripplePulse ? 0 : 0.68)
+                        .animation(
+                            .easeOut(duration: 1.8)
+                            .delay(0)
+                            .repeatForever(autoreverses: false),
+                            value: ripplePulse
+                        )
                 }
                 .allowsHitTesting(false)
             }

@@ -96,7 +96,7 @@
 "map.altitude.value" = "الارتفاع %.1f م";
 
 "map.interrupted.title" = "انقطعت الجلسة السابقة";
-"map.interrupted.subtitle" = "استئناف الموقع الأخير: %@";
+"map.interrupted.subtitle" = "انتهت الجلسة السابقة بشكل غير متوقع. اضغط «استعادة» للعودة إلى آخر موقع محفوظ: %@";
 
 "map.stop_confirm.title" = "إيقاف المحاكاة واستعادة الموقع الحقيقي؟";
 "map.stop_confirm.button" = "إيقاف واستعادة";
@@ -108,6 +108,7 @@
 "map.permission.reduced" = "الموقع الدقيق معطل؛ قد يفشل GPS الإكسسوار في القفل أو ينجرف.";
 "map.restored.notice" = "تمت استعادة موقع GPS الحقيقي للجهاز";
 "map.last_error" = "آخر خطأ: %@";
+"map.last_error.guidance" = "تأكد من إلغاء قفل iPhone ثم أعد المحاولة. إذا تكرر الخطأ، أوقف الجلسة وراجع سجل البروتوكول قبل إعادة الاتصال.";
 
 "map.button.update_location" = "تحديث إلى هنا";
 "map.button.stop_restore" = "إيقاف واستعادة";
@@ -332,7 +333,7 @@
 "pip.settings_path_hint" = "المسار: الإعدادات > الخصوصية والأمان > خدمات الموقع";
 
 /* Errors */
-"error.mfi_unavailable" = "مكوّن مصادقة الإكسسوار المدمج غير متاح. يرجى إعادة تثبيت التطبيق.";
+"error.mfi_unavailable" = "هذا الإصدار يفتقر إلى بيانات اعتماد MFi صالحة، لذا لا يمكن بدء تحديد الموقع عبر الإكسسوار. أعد تثبيت إصدار رسمي كامل؛ ويتطلب البناء من المصدر تضمين ملفات الشهادة والهوية المطلوبة.";
 "error.virtual.no_framework" = "تعذّر تحميل CoreAccessories على إصدار iOS هذا.";
 "error.virtual.no_client" = "لم يُعثر على ACCTransportClient متوافق مع إصدار iOS هذا.";
 "error.virtual.incompatible_abi" = "واجهة الإكسسوار الافتراضي غير متوافقة: %@";

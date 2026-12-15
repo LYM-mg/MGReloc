@@ -41,13 +41,35 @@ targets:
       path: MGReloc/Info.plist
       properties:
         CFBundleDisplayName: MGReloc
-        CFBundleShortVersionString: "1.0.0"
+        CFBundleShortVersionString: "1.0.3"
         CFBundleVersion: "8"
+        CFBundleIcons:
+          CFBundleAlternateIcons:
+            AppIconTechGrid:
+              CFBundleIconName: AppIconTechGrid
+              UIPrerenderedIcon: false
+            AppIconTechPulse:
+              CFBundleIconName: AppIconTechPulse
+              UIPrerenderedIcon: false
+          CFBundlePrimaryIcon:
+            CFBundleIconName: AppIcon
+        CFBundleIcons~ipad:
+          CFBundleAlternateIcons:
+            AppIconTechGrid:
+              CFBundleIconName: AppIconTechGrid
+              UIPrerenderedIcon: false
+            AppIconTechPulse:
+              CFBundleIconName: AppIconTechPulse
+              UIPrerenderedIcon: false
+          CFBundlePrimaryIcon:
+            CFBundleIconName: AppIcon
         LSRequiresIPhoneOS: true
         LSSupportsOpeningDocumentsInPlace: false
         UIFileSharingEnabled: false
         UIApplicationSupportsIndirectInputEvents: true
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchMark
         UIRequiresFullScreen: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
@@ -102,3 +124,15 @@ targets:
       - sdk: AVFoundation.framework
       - sdk: AVKit.framework
       - sdk: AppIntents.framework
+
+  MGRelocTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MGRelocTests
+    dependencies:
+      - target: MGReloc
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clp.hk.mgreloc.tests
+        GENERATE_INFOPLIST_FILE: YES

@@ -96,7 +96,7 @@
 "map.altitude.value" = "Alt %.1fm";
 
 "map.interrupted.title" = "Previous Session Interrupted";
-"map.interrupted.subtitle" = "Resume last location: %@";
+"map.interrupted.subtitle" = "Previous session ended unexpectedly. Tap Restore to resume at the last saved location: %@";
 
 "map.stop_confirm.title" = "Stop simulation and restore real location?";
 "map.stop_confirm.button" = "Stop & Restore";
@@ -108,6 +108,7 @@
 "map.permission.reduced" = "Precise Location is off; accessory GPS may fail to lock or drift.";
 "map.restored.notice" = "Restored device's real GPS location";
 "map.last_error" = "Last error: %@";
+"map.last_error.guidance" = "Check that the iPhone is unlocked, then try again. If it repeats, stop the session and review Protocol Logs before reconnecting.";
 
 "map.button.update_location" = "Update to Here";
 "map.button.stop_restore" = "Stop & Restore";
@@ -332,7 +333,7 @@
 "pip.settings_path_hint" = "Path: Settings > Privacy & Security > Location Services";
 
 /* Errors */
-"error.mfi_unavailable" = "Bundled accessory authentication component is unavailable. Please reinstall the app.";
+"error.mfi_unavailable" = "This build is missing valid MFi authentication credentials, so accessory location cannot start. Reinstall a complete official build; source builds must include the required certificate and identity files.";
 "error.virtual.no_framework" = "Unable to load CoreAccessories on this iOS version.";
 "error.virtual.no_client" = "No compatible ACCTransportClient found on this iOS version.";
 "error.virtual.incompatible_abi" = "Incompatible virtual accessory interface: %@";

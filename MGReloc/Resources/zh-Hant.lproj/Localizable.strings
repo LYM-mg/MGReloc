@@ -96,7 +96,7 @@
 "map.altitude.value" = "海拔 %.1fm";
 
 "map.interrupted.title" = "上次定位工作階段意外中斷";
-"map.interrupted.subtitle" = "恢復上次位置：%@";
+"map.interrupted.subtitle" = "上次工作階段意外中斷。點選「恢復」以回到上次儲存的位置：%@";
 
 "map.stop_confirm.title" = "停止定位並恢復真實位置？";
 "map.stop_confirm.button" = "停止並恢復";
@@ -108,6 +108,7 @@
 "map.permission.reduced" = "未開啟「準確位置」，可能導致外設 GPS 無法鎖定或偏移";
 "map.restored.notice" = "已恢復本機真實 GPS 定位";
 "map.last_error" = "上次錯誤：%@";
+"map.last_error.guidance" = "請確認 iPhone 已解鎖後重試；若問題重複，請停止工作階段並查看「協定日誌」後再重新連線。";
 
 "map.button.update_location" = "更新至此位置";
 "map.button.stop_restore" = "停止並恢復";
@@ -332,7 +333,7 @@
 "pip.settings_path_hint" = "路徑：設定 > 隱私權與安全性 > 定位服務";
 
 /* 錯誤訊息 */
-"error.mfi_unavailable" = "內建配件驗證元件無法使用，請重新安裝應用程式。";
+"error.mfi_unavailable" = "此建置缺少有效的 MFi 驗證憑證，無法啟動配件定位。請重新安裝完整官方版本；從原始碼建置時必須包含必要的憑證與身分金鑰檔案。";
 "error.virtual.no_framework" = "此 iOS 版本無法載入虛擬外設介面 CoreAccessories。";
 "error.virtual.no_client" = "此 iOS 版本沒有相容的 ACCTransportClient。";
 "error.virtual.incompatible_abi" = "虛擬外設介面不相容：%@";

@@ -924,7 +924,7 @@ struct MapPickerView: View {
                 Text(L10n.format("map.interrupted.subtitle", record.placeName))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
             }
             Spacer()
             Button(L10n.tr("common.restore")) {
@@ -951,6 +951,36 @@ struct MapPickerView: View {
         .padding(.vertical, 9)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(MGRelocTheme.amber.opacity(0.35), lineWidth: 0.8))
+    }
+
+    private func connectionFailureBanner(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(L10n.format("map.last_error", error))
+                .font(.caption)
+                .foregroundStyle(MGRelocTheme.crimson)
+                .lineLimit(2)
+            Text(L10n.tr("map.last_error.guidance"))
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(MGRelocTheme.crimson.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+    }
+
+    private var missingCredentialsBanner: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "key.fill")
+                .foregroundStyle(MGRelocTheme.amber)
+            Text(L10n.tr("error.mfi_unavailable"))
+                .font(.caption)
+                .foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(MGRelocTheme.amber.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     // MARK: - Bottom Fixed Location Card
@@ -1105,6 +1135,8 @@ struct MapPickerView: View {
                 }
                 .padding(10)
                 .background(MGRelocTheme.amber.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            } else if viewModel.snapshot.isRunning, let err = viewModel.snapshot.lastError {
+                connectionFailureBanner(err)
             } else if viewModel.snapshot.isRunning {
                 liveTriggerStatusBanner
             } else if viewModel.isRestoringRealLocation {
@@ -1120,10 +1152,9 @@ struct MapPickerView: View {
                 .padding(10)
                 .background(MGRelocTheme.emerald.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else if let err = viewModel.snapshot.lastError {
-                Text(L10n.format("map.last_error", err))
-                    .font(.caption)
-                    .foregroundStyle(MGRelocTheme.crimson)
-                    .lineLimit(2)
+                connectionFailureBanner(err)
+            } else if !viewModel.isMFiSignerReady {
+                missingCredentialsBanner
             } else if viewModel.isInspectedLocationDistant, let distMeters = viewModel.distanceFromRealLocationMeters {
                 distantLocationWarningBanner(distMeters)
             }
@@ -1169,7 +1200,7 @@ struct MapPickerView: View {
     }
 
     private func distanceFromRealPill(_ meters: Double) -> some View {
-        let distant = meters > 15_000.0
+        let distant = meters > 915_000.0
         return HStack(spacing: 3) {
             Image(systemName: distant ? "exclamationmark.triangle.fill" : "ruler")
                 .font(.system(size: 8.5, weight: .bold))
@@ -1310,10 +1341,16 @@ struct MapPickerView: View {
                 }
                 .padding(10)
                 .background(MGRelocTheme.amber.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            } else if viewModel.snapshot.isRunning, let err = viewModel.snapshot.lastError {
+                connectionFailureBanner(err)
             } else if viewModel.snapshot.isRunning {
                 liveTriggerStatusBanner
             } else if viewModel.isRestoringRealLocation {
                 restoreLocationStatusBanner
+            } else if let err = viewModel.snapshot.lastError {
+                connectionFailureBanner(err)
+            } else if !viewModel.isMFiSignerReady {
+                missingCredentialsBanner
             } else if viewModel.isInspectedLocationDistant, let distMeters = viewModel.distanceFromRealLocationMeters {
                 distantLocationWarningBanner(distMeters)
             }
@@ -1798,6 +1835,8 @@ struct MapPickerView: View {
                 }
                 .padding(10)
                 .background(MGRelocTheme.amber.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            } else if viewModel.snapshot.isRunning, let err = viewModel.snapshot.lastError {
+                connectionFailureBanner(err)
             } else if viewModel.snapshot.isRunning {
                 liveTriggerStatusBanner
             } else if viewModel.isRestoringRealLocation {
@@ -1813,10 +1852,9 @@ struct MapPickerView: View {
                 .padding(10)
                 .background(MGRelocTheme.emerald.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             } else if let err = viewModel.snapshot.lastError {
-                Text(L10n.format("map.last_error", err))
-                    .font(.caption)
-                    .foregroundStyle(MGRelocTheme.crimson)
-                    .lineLimit(2)
+                connectionFailureBanner(err)
+            } else if !viewModel.isMFiSignerReady {
+                missingCredentialsBanner
             } else if viewModel.isInspectedLocationDistant,
                       viewModel.plannedRoutePoints.count >= 2,
                       let distMeters = viewModel.distanceFromRealLocationMeters {
