@@ -129,18 +129,22 @@ private struct ActiveLocationFloatingControl: View {
 
     @GestureState private var dragTranslation: CGSize = .zero
     @State private var savedCenter: CGPoint?
+    @State private var dragDidMove = false
 
     var body: some View {
         GeometryReader { proxy in
             let size = proxy.size
             let defaultCenter = CGPoint(x: size.width - 128, y: size.height * 0.4)
             let center = savedCenter ?? defaultCenter
-            let displayCenter = CGPoint(
-                x: center.x + dragTranslation.width,
-                y: center.y + dragTranslation.height
+            let displayCenter = clampedCenter(
+                CGPoint(x: center.x + dragTranslation.width, y: center.y + dragTranslation.height),
+                in: size
             )
 
-            Button(action: action) {
+            Button {
+                guard !dragDidMove else { return }
+                action()
+            } label: {
                 HStack(spacing: 9) {
                     ZStack {
                         Circle()
@@ -179,23 +183,35 @@ private struct ActiveLocationFloatingControl: View {
             .accessibilityLabel(L10n.tr("floating.location.active"))
             .accessibilityHint(L10n.tr("floating.location.restore_hint"))
             .position(displayCenter)
-            .gesture(
-                DragGesture(minimumDistance: 6, coordinateSpace: .global)
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .global)
                     .updating($dragTranslation) { value, state, transaction in
                         state = value.translation
                         transaction.animation = nil
+                    }
+                    .onChanged { value in
+                        if hypot(value.translation.width, value.translation.height) > 4 {
+                            dragDidMove = true
+                        }
                     }
                     .onEnded { value in
                         let next = CGPoint(
                             x: center.x + value.translation.width,
                             y: center.y + value.translation.height
                         )
-                        savedCenter = CGPoint(
-                            x: min(max(next.x, 120), max(120, size.width - 120)),
-                            y: min(max(next.y, 64), max(64, size.height - 64))
-                        )
+                        savedCenter = clampedCenter(next, in: size)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                            dragDidMove = false
+                        }
                     }
             )
         }
+    }
+
+    private func clampedCenter(_ point: CGPoint, in size: CGSize) -> CGPoint {
+        CGPoint(
+            x: min(max(point.x, 120), max(120, size.width - 120)),
+            y: min(max(point.y, 64), max(64, size.height - 64))
+        )
     }
 }
