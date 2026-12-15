@@ -336,12 +336,12 @@ public final class MGRelocViewModel: ObservableObject {
         )
     }
 
-    /// True when the inspected pre-start target is > 915 km from the device's known real location.
+    /// True when the inspected pre-start target is > 15 km from the device's known real location.
     public var isInspectedLocationDistant: Bool {
-        (distanceFromRealLocationMeters ?? 0) > 915_000.0
+        (distanceFromRealLocationMeters ?? 0) > 15_000.0
     }
 
-    /// True when the active target is > 915 km from the device's last known real location,
+    /// True when the active target is > 15 km from the device's last known real location,
     /// where iOS `CLNmeaScreener` will reject accessory NMEA whenever Wi-Fi/Cell scanning runs.
     public var isDistantFromRealLocation: Bool {
         guard let real = lastKnownRealLocation else { return false }
@@ -352,7 +352,7 @@ public final class MGRelocViewModel: ObservableObject {
             lat2: expected.latitude,
             lon2: expected.longitude
         )
-        return dist > 915_000.0
+        return dist > 15_000.0
     }
 
     /// Effective PiP refresh countdown seconds (honoring Auto distant escalation or user override).
