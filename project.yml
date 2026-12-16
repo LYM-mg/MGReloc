@@ -41,7 +41,7 @@ targets:
       path: MGReloc/Info.plist
       properties:
         CFBundleDisplayName: MGReloc
-        CFBundleShortVersionString: "1.0.3"
+        CFBundleShortVersionString: "1.0.4"
         CFBundleVersion: "8"
         CFBundleIcons:
           CFBundleAlternateIcons:
