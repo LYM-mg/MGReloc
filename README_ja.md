@@ -9,7 +9,7 @@
     <a href="./README.md">中文</a> · <a href="./README_en.md">English</a> · <strong>日本語</strong> · <a href="./README_ar.md">العربية</a>
   </p>
   <p>
-    <a href="#更新終了のお知らせ"><img src="https://img.shields.io/badge/Status-Discontinued-6E7781?style=flat-square" height="20" /></a>
+    <a href="#更新に関するお知らせ"><img src="https://img.shields.io/badge/Status-Updating-0A84FF?style=flat-square" height="20" /></a>
     <a href="#対応環境"><img src="https://img.shields.io/badge/Platform-iOS%20%7C%20iPadOS%2016.0%2B-0A84FF?style=flat-square" height="20" /></a>
     <a href="#ソースからビルド"><img src="https://img.shields.io/badge/Stack-Swift%20%7C%20ObjC-F05138?style=flat-square" height="20" /></a>
     <a href="#免責事項とライセンス"><img src="https://img.shields.io/badge/License-AGPL--3.0-red?style=flat-square" height="20" /></a>
@@ -53,7 +53,7 @@ MGReloc は GitHub で公開しています。自分でビルドする必要は�
 参考チュートリアル：
 
 - パソコンを使わずに iPhone へ SideStore と LiveContainer をインストールする詳しい手順：https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
-- 開発者モード、有線なしのローカルペアリング、Apple ID 署名、LiveContainer の導入、JIT-Less の確認、Clash のループバックと Apple ショートカットによる毎日の自動再署名までを端末だけで行う手順：https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9U
+- 開発者モード、有線なしのローカルペアリング、Apple ID 署名、LiveContainer の導入、JIT-Less の確認、Clash のループバックと Apple ショートカットによる毎日の自動再署名までを端末だけで行う手順：https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
 
 ---
 

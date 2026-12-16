@@ -9,7 +9,7 @@
     <a href="./README.md">中文</a> · <strong>English</strong> · <a href="./README_ja.md">日本語</a> · <a href="./README_ar.md">العربية</a>
   </p>
   <p>
-    <a href="#project-status"><img src="https://img.shields.io/badge/Status-Discontinued-6E7781?style=flat-square" height="20" /></a>
+    <a href="#project-update"><img src="https://img.shields.io/badge/Status-Updating-0A84FF?style=flat-square" height="20" /></a>
     <a href="#system-compatibility"><img src="https://img.shields.io/badge/Platform-iOS%20%7C%20iPadOS%2016.0%2B-0A84FF?style=flat-square" height="20" /></a>
     <a href="#building-from-source"><img src="https://img.shields.io/badge/Stack-Swift%20%7C%20ObjC-F05138?style=flat-square" height="20" /></a>
     <a href="#disclaimer--license"><img src="https://img.shields.io/badge/License-AGPL--3.0-red?style=flat-square" height="20" /></a>
@@ -53,7 +53,7 @@ MGReloc is hosted on GitHub. Download the ready-to-install `MGReloc.ipa` (about 
 Reference tutorials:
 
 - Detailed guide to installing SideStore and LiveContainer on iPhone without a computer: https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
-- An on-device walkthrough covering Developer Mode, local pairing, Apple ID signing, LiveContainer, JIT-less setup, and automatic daily renewal with Clash loopback and Apple Shortcuts: https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9U
+- An on-device walkthrough covering Developer Mode, local pairing, Apple ID signing, LiveContainer, JIT-less setup, and automatic daily renewal with Clash loopback and Apple Shortcuts: https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
 
 ---
 

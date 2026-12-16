@@ -9,7 +9,7 @@
     <a href="./README.md">中文</a> · <a href="./README_en.md">English</a> · <a href="./README_ja.md">日本語</a> · <strong>العربية</strong>
   </p>
   <p>
-    <a href="#إشعار-توقف-التحديثات"><img src="https://img.shields.io/badge/الحالة-متوقف%20عن%20التحديث-6E7781?style=flat-square" height="20" /></a>
+    <a href="#معلومات-عن-تحديثات-المشروع"><img src="https://img.shields.io/badge/الحالة-قيد%20التحديث-0A84FF?style=flat-square" height="20" /></a>
     <a href="#توافق-النظام"><img src="https://img.shields.io/badge/المنصة-iOS%20%7C%20iPadOS%2016.0%2B-0A84FF?style=flat-square" height="20" /></a>
     <a href="#البناء-من-المصدر"><img src="https://img.shields.io/badge/التقنية-Swift%20%7C%20ObjC-F05138?style=flat-square" height="20" /></a>
     <a href="#إخلاء-المسؤولية-والترخيص"><img src="https://img.shields.io/badge/الترخيص-AGPL--3.0-red?style=flat-square" height="20" /></a>
@@ -53,7 +53,7 @@
 شروحات مرجعية:
 
 - شرح مفصل لتثبيت SideStore وLiveContainer على iPhone دون استخدام حاسوب: https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
-- شرح للتنفيذ على الهاتف فقط، من تفعيل وضع المطور والاقتران المحلي وتوقيع Apple ID، إلى تثبيت LiveContainer والتحقق من التشغيل دون JIT، ثم التجديد التلقائي اليومي باستخدام Clash والاختصارات: https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9U
+- شرح للتنفيذ على الهاتف فقط، من تفعيل وضع المطور والاقتران المحلي وتوقيع Apple ID، إلى تثبيت LiveContainer والتحقق من التشغيل دون JIT، ثم التجديد التلقائي اليومي باستخدام Clash والاختصارات: https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
 
 ---
 

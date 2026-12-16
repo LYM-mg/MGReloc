@@ -9,7 +9,8 @@
     <strong>中文</strong> · <a href="./README_en.md">English</a> · <a href="./README_ja.md">日本語</a> · <a href="./README_ar.md">العربية</a>
   </p>
   <p>
-    <a href="#停更说明"><img src="https://img.shields.io/badge/Status-Discontinued-6E7781?style=flat-square" height="20" /></a>
+    <a href="#更新说明"><img src="https://img.shields.io/badge/Status%20-%20Updating
+" height="20" /></a>
     <a href="#系统兼容性"><img src="https://img.shields.io/badge/Platform-iOS%20%7C%20iPadOS%2016.0%2B-0A84FF?style=flat-square" height="20" /></a>
     <a href="#从源码构建"><img src="https://img.shields.io/badge/Stack-Swift%20%7C%20ObjC-F05138?style=flat-square" height="20" /></a>
     <a href="#免责声明与许可证"><img src="https://img.shields.io/badge/License-AGPL--3.0-red?style=flat-square" height="20" /></a>
@@ -54,7 +55,7 @@
 - 小巨魔 详细使用教程：不连接电脑，在 iPhone 上安装 SideStore和LiveContainer
   - https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q 
 - 从开启开发者模式、本地配对、登录 Apple ID 签名、安装 LiveContainer、验证 JIT-Less 免越狱运行，到最后用 Clash 回环 + 苹果快捷指令每天自动续签，全部在手机上一次搞定
-  - https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9U
+  - https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
 
 ---
 
