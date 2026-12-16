@@ -32,6 +32,7 @@ targets:
       - path: MGReloc/UI
       - path: MGReloc/Resources
         excludes:
+          - "Info.plist"
           - "MFi"
           - "MFi/**"
       - path: MGReloc/Resources/MFi
@@ -41,8 +42,8 @@ targets:
       path: MGReloc/Info.plist
       properties:
         CFBundleDisplayName: MGReloc
-        CFBundleShortVersionString: "1.0.4"
-        CFBundleVersion: "8"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleIcons:
           CFBundleAlternateIcons:
             AppIconTechGrid:
@@ -112,6 +113,8 @@ targets:
                 - application/gpx+xml
     settings:
       base:
+        MARKETING_VERSION: "1.0.7"
+        CURRENT_PROJECT_VERSION: "8"
         PRODUCT_BUNDLE_IDENTIFIER: com.clp.hk.mgreloc
         SWIFT_OBJC_BRIDGING_HEADER: MGReloc/Core/ObjC/MGReloc-Bridging-Header.h
         INFOPLIST_FILE: MGReloc/Info.plist

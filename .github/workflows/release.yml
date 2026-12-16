@@ -11,6 +11,9 @@ permissions:
 jobs:
   release:
     runs-on: macos-latest
+    concurrency:
+      group: release-version-bump
+      cancel-in-progress: false
     steps:
       - name: Check out SHA-256 repository
         env:
@@ -73,3 +76,36 @@ jobs:
           generate_release_notes: true
           files: build/MGReloc.ipa
           fail_on_unmatched_files: true
+
+      - name: Advance versions for the next release
+        env:
+          VERSION_BRANCH: ${{ github.event.repository.default_branch }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          marker="Version-Bump-Tag: ${RELEASE_TAG}"
+          version_tree="${RUNNER_TEMP}/mgreloc-version"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin "+refs/heads/${VERSION_BRANCH}:refs/remotes/origin/version-target"
+            if git log refs/remotes/origin/version-target --format=%B | grep -Fx -- "$marker" > /dev/null; then
+              echo "Versions already advanced for ${RELEASE_TAG}"
+              exit 0
+            fi
+            if [ "$attempt" -eq 1 ]; then
+              git worktree add --detach "$version_tree" refs/remotes/origin/version-target
+            else
+              git -C "$version_tree" reset --hard refs/remotes/origin/version-target
+            fi
+            python3 scripts/bump-version.py "$version_tree/project.yml"
+            git -C "$version_tree" add -- project.yml
+            git -C "$version_tree" commit -m "chore: advance versions after ${RELEASE_TAG}" -m "$marker"
+            if git -C "$version_tree" push origin "HEAD:refs/heads/${VERSION_BRANCH}"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Release published, but version push failed. Check branch protection and rerun the workflow."
+          exit 1
