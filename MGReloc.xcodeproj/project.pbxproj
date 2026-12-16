@@ -31,7 +31,6 @@
 		6D89FCBFB4A50FF5D98E5B91 /* MGRelocCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4614A1DC3F71088FBA491CA8 /* MGRelocCoreTests.swift */; };
 		73C219B5AB8EC81CB1024A90 /* FreehandDrawingOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC740CD99060FC52B1891E4C /* FreehandDrawingOverlay.swift */; };
 		7FFEC7EA9EDA80D663F14C2D /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DDC9CC8911B69AA9B508BC4B /* Security.framework */; };
-		85490FFC30D2A5B100F0CD3E /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 85490FFB30D2A5B100F0CD3E /* Info.plist */; };
 		892BEAFFD900686A7496B9F1 /* FAQ.html in Resources */ = {isa = PBXBuildFile; fileRef = 0B817C6BD6C1D52461F304BC /* FAQ.html */; };
 		89F23870D1EC883FA7AB87CA /* PlacesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 004ABE702C7B3C188F53D3EE /* PlacesSheet.swift */; };
 		90BD70FD429CECD27CBFD16A /* DocumentPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86DE2FF591F5BE59A816D46 /* DocumentPickerSheet.swift */; };
@@ -89,7 +88,7 @@
 		332900CF63083974832F64F0 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		385D72E429A9161F09654F98 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		3AB0A45655064A98613131F8 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
-		3DB76D533A210F74A9F228A7 /* MGReloc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MGReloc.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3DB76D533A210F74A9F228A7 /* MGReloc.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MGReloc.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		44D2DEA4A7F175C1C5632CF4 /* AVKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVKit.framework; path = System/Library/Frameworks/AVKit.framework; sourceTree = SDKROOT; };
 		455E8EAC3DC9CC1564009C8A /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4614A1DC3F71088FBA491CA8 /* MGRelocCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MGRelocCoreTests.swift; sourceTree = "<group>"; };
@@ -108,8 +107,7 @@
 		794A8E3527A5A37DB78658C7 /* RLStreamSocket.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RLStreamSocket.m; sourceTree = "<group>"; };
 		7CA087CEDB1F0BDA95FA93DA /* LocationRefreshPresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationRefreshPresenter.swift; sourceTree = "<group>"; };
 		7D64B2B85D59D6CDE29FD0AC /* MGReloc-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MGReloc-Bridging-Header.h"; sourceTree = "<group>"; };
-		85490FFB30D2A5B100F0CD3E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		8EF9A432243C5F1CBB8B429D /* MGRelocTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MGRelocTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EF9A432243C5F1CBB8B429D /* MGRelocTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MGRelocTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		93699253A436CF3FCBF03B32 /* InAppTechSplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppTechSplashView.swift; sourceTree = "<group>"; };
 		93F3A2BC9DB8B92E5F0D8964 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		957D85AA0D567BF3D5ECE4D8 /* AntiSnapbackRulesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AntiSnapbackRulesSheet.swift; sourceTree = "<group>"; };
@@ -237,7 +235,6 @@
 			isa = PBXGroup;
 			children = (
 				FB8A15048E8020F1350F60A2 /* Assets.xcassets */,
-				85490FFB30D2A5B100F0CD3E /* Info.plist */,
 				0B817C6BD6C1D52461F304BC /* FAQ.html */,
 				BFC546A9DD50829FD12BED67 /* InfoPlist.strings */,
 				766F810251722B5CDD0E32B8 /* Localizable.strings */,
@@ -330,6 +327,11 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					CE6766413CAC8DFEE41ED3FF = {
+						ProvisioningStyle = Automatic;
+					};
+				};
 			};
 			buildConfigurationList = 7842021A5ECC693B6E0AAABE /* Build configuration list for PBXProject "MGReloc" */;
 			developmentRegion = en;
@@ -363,7 +365,6 @@
 			files = (
 				AADFA73F7B4657B74981FE26 /* Assets.xcassets in Resources */,
 				892BEAFFD900686A7496B9F1 /* FAQ.html in Resources */,
-				85490FFC30D2A5B100F0CD3E /* Info.plist in Resources */,
 				A0613E4EF5FD5948D9073B8E /* InfoPlist.strings in Resources */,
 				313752B53D6AE9C8352768FE /* Localizable.strings in Resources */,
 				F93B9A2442FB1DD1CCF87827 /* MFi in Resources */,
@@ -467,18 +468,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = 7;
 				INFOPLIST_FILE = MGReloc/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.clp.hk.mgreloc;
-				MARKETING_VERSION = 1.0.5;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "MGReloc/Core/ObjC/MGReloc-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -614,18 +613,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = 7;
 				INFOPLIST_FILE = MGReloc/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.0.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.clp.hk.mgreloc;
-				MARKETING_VERSION = 1.0.5;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "MGReloc/Core/ObjC/MGReloc-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -636,9 +633,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -646,7 +640,6 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.clp.hk.mgreloc.tests;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MGReloc.app/MGReloc";
@@ -657,9 +650,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -667,7 +657,6 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.clp.hk.mgreloc.tests;
-				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MGReloc.app/MGReloc";
