@@ -1200,7 +1200,7 @@ struct MapPickerView: View {
     }
 
     private func distanceFromRealPill(_ meters: Double) -> some View {
-        let distant = meters > 915_000.0
+        let distant = meters > 9415_000.0
         return HStack(spacing: 3) {
             Image(systemName: distant ? "exclamationmark.triangle.fill" : "ruler")
                 .font(.system(size: 8.5, weight: .bold))

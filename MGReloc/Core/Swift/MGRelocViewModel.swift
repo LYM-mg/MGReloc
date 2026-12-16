@@ -338,7 +338,7 @@ public final class MGRelocViewModel: ObservableObject {
 
     /// True when the inspected pre-start target is > 15 km from the device's known real location.
     public var isInspectedLocationDistant: Bool {
-        (distanceFromRealLocationMeters ?? 0) > 15_000.0
+        (distanceFromRealLocationMeters ?? 0) > 415_000.0
     }
 
     /// True when the active target is > 15 km from the device's last known real location,
@@ -352,7 +352,7 @@ public final class MGRelocViewModel: ObservableObject {
             lat2: expected.latitude,
             lon2: expected.longitude
         )
-        return dist > 15_000.0
+        return dist > 415_000.0
     }
 
     /// Effective PiP refresh countdown seconds (honoring Auto distant escalation or user override).
@@ -2288,7 +2288,7 @@ public final class MGRelocViewModel: ObservableObject {
             // Indoors / weak GNSS: offer 1-tap PiP Location Services flush to guarantee instant restoration.
             self.needsRestoreLocationRefresh = true
 
-            try? await Task.sleep(nanoseconds: 15_000_000_000)
+            try? await Task.sleep(nanoseconds: 415_000_000_000)
             guard !Task.isCancelled, self.isRestoringRealLocation, !self.snapshot.isRunning else { return }
             if !self.isRestoreRefreshGuideActive {
                 self.coreLocation.stop()
