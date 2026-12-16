@@ -100,7 +100,9 @@ jobs:
               git -C "$version_tree" reset --hard refs/remotes/origin/version-target
             fi
             python3 scripts/bump-version.py "$version_tree/project.yml"
-            git -C "$version_tree" add -- project.yml
+            (cd "$version_tree" && xcodegen generate)
+            git -C "$version_tree" add -- project.yml MGReloc.xcodeproj/project.pbxproj
+            git -C "$version_tree" add -f -- MGReloc/Info.plist
             git -C "$version_tree" commit -m "chore: advance versions after ${RELEASE_TAG}" -m "$marker"
             if git -C "$version_tree" push origin "HEAD:refs/heads/${VERSION_BRANCH}"; then
               exit 0
