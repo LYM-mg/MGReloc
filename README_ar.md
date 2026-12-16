@@ -53,7 +53,7 @@
 شروحات مرجعية:
 
 - شرح مفصل لتثبيت SideStore وLiveContainer على iPhone دون استخدام حاسوب: https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
-- شرح للتنفيذ على الهاتف فقط، من تفعيل وضع المطور والاقتران المحلي وتوقيع Apple ID، إلى تثبيت LiveContainer والتحقق من التشغيل دون JIT، ثم التجديد التلقائي اليومي باستخدام Clash والاختصارات: https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
+- شرح للتنفيذ على الهاتف فقط، من تفعيل وضع المطور والاقتران المحلي وتوقيع Apple ID، إلى تثبيت LiveContainer والتحقق من التشغيل دون JIT، ثم التجديد التلقائي اليومي باستخدام Clash والاختصارات: https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9UA
 
 ---
 

@@ -55,7 +55,7 @@
 - 小巨魔 详细使用教程：不连接电脑，在 iPhone 上安装 SideStore和LiveContainer
   - https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q 
 - 从开启开发者模式、本地配对、登录 Apple ID 签名、安装 LiveContainer、验证 JIT-Less 免越狱运行，到最后用 Clash 回环 + 苹果快捷指令每天自动续签，全部在手机上一次搞定
-  - https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
+  - https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9UA
 
 ---
 

@@ -53,7 +53,7 @@ MGReloc は GitHub で公開しています。自分でビルドする必要は�
 参考チュートリアル：
 
 - パソコンを使わずに iPhone へ SideStore と LiveContainer をインストールする詳しい手順：https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
-- 開発者モード、有線なしのローカルペアリング、Apple ID 署名、LiveContainer の導入、JIT-Less の確認、Clash のループバックと Apple ショートカットによる毎日の自動再署名までを端末だけで行う手順：https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
+- 開発者モード、有線なしのローカルペアリング、Apple ID 署名、LiveContainer の導入、JIT-Less の確認、Clash のループバックと Apple ショートカットによる毎日の自動再署名までを端末だけで行う手順：https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9UA
 
 ---
 

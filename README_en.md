@@ -53,7 +53,7 @@ MGReloc is hosted on GitHub. Download the ready-to-install `MGReloc.ipa` (about 
 Reference tutorials:
 
 - Detailed guide to installing SideStore and LiveContainer on iPhone without a computer: https://mp.weixin.qq.com/s/Ve9ckIcFS_gi-DRgwGSE9Q
-- An on-device walkthrough covering Developer Mode, local pairing, Apple ID signing, LiveContainer, JIT-less setup, and automatic daily renewal with Clash loopback and Apple Shortcuts: https://mp.weixin.qq.com/s/PRFN_lG8Fe7u3eJGTvpV_w
+- An on-device walkthrough covering Developer Mode, local pairing, Apple ID signing, LiveContainer, JIT-less setup, and automatic daily renewal with Clash loopback and Apple Shortcuts: https://mp.weixin.qq.com/s/ym9if8WJLWVqsFLkacU9UA
 
 ---
 
