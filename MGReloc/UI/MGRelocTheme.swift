@@ -10,27 +10,15 @@ enum MGRelocTheme {
     static let crimson = Color(red: 0.90, green: 0.25, blue: 0.27)
 
     static var accentGradient: LinearGradient {
-        LinearGradient(
-            colors: [accent, accentDeep],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+        LinearGradient(colors: [accent, accentDeep], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     static var emeraldGradient: LinearGradient {
-        LinearGradient(
-            colors: [emerald, Color(red: 0.05, green: 0.56, blue: 0.40)],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+        LinearGradient(colors: [emerald, Color(red: 0.05, green: 0.56, blue: 0.40)], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     static var crimsonGradient: LinearGradient {
-        LinearGradient(
-            colors: [crimson, Color(red: 0.76, green: 0.16, blue: 0.20)],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+        LinearGradient(colors: [crimson, Color(red: 0.76, green: 0.16, blue: 0.20)], startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
     static func hapticLight() {
@@ -58,11 +46,7 @@ struct MGRelocGlassCard: ViewModifier {
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                     .strokeBorder(
-                        LinearGradient(
-                            colors: [Color.white.opacity(0.32), Color.white.opacity(0.06)],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        ),
+                        LinearGradient(colors: [Color.white.opacity(0.32), Color.white.opacity(0.06)], startPoint: .top, endPoint: .bottom),
                         lineWidth: 0.8
                     )
             )
@@ -78,11 +62,9 @@ extension View {
     @ViewBuilder
     func relocOnChange<V: Equatable>(of value: V, perform action: @escaping (V) -> Void) -> some View {
         if #available(iOS 17.0, *) {
-            self.onChange(of: value) { _, newValue in
-                action(newValue)
-            }
+            onChange(of: value) { _, newValue in action(newValue) }
         } else {
-            self.onChange(of: value, perform: action)
+            onChange(of: value, perform: action)
         }
     }
 }
@@ -103,19 +85,8 @@ struct MapHUDIconButton: View {
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(isActive ? .white : .primary)
                 .frame(width: 42, height: 42)
-                .background(
-                    Group {
-                        if isActive {
-                            Circle().fill(activeColor)
-                        } else {
-                            Circle().fill(.regularMaterial)
-                        }
-                    }
-                )
-                .overlay(
-                    Circle()
-                        .strokeBorder(Color.white.opacity(isActive ? 0.25 : 0.22), lineWidth: 0.7)
-                )
+                .background(isActive ? activeColor : Color(.secondarySystemBackground), in: Circle())
+                .overlay(Circle().strokeBorder(Color.white.opacity(isActive ? 0.25 : 0.22), lineWidth: 0.7))
                 .shadow(color: .black.opacity(0.14), radius: 8, y: 3)
         }
     }
@@ -131,7 +102,6 @@ struct MGRelocPrimaryButton: View {
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var ripplePulse = false
 
     private var shouldAnimateRipple: Bool {
         successRippleActive && !disabled && !reduceMotion
@@ -155,45 +125,112 @@ struct MGRelocPrimaryButton: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 12)
             .background(
-                Capsule()
-                    .fill(disabled ? LinearGradient(colors: [.gray.opacity(0.45), .gray.opacity(0.45)], startPoint: .top, endPoint: .bottom) : gradient)
+                Capsule().fill(
+                    disabled
+                    ? LinearGradient(colors: [.gray.opacity(0.45), .gray.opacity(0.45)], startPoint: .top, endPoint: .bottom)
+                    : gradient
+                )
             )
             .shadow(color: disabled ? .clear : .black.opacity(0.15), radius: 6, y: 3)
         }
         .overlay {
             if shouldAnimateRipple {
                 ZStack {
-                    Capsule()
-                        .strokeBorder(
-                            disabled
-                            ? .clear
-                            : MGRelocTheme.crimson.opacity(0.42),
-                            lineWidth: 1.8
-                        )
-                        .scaleEffect(ripplePulse ? 1.18 : 1.0)
-                        .opacity(ripplePulse ? 0 : 0.68)
-                        .animation(
-                            .easeOut(duration: 1.8)
-                            .delay(0)
-                            .repeatForever(autoreverses: false),
-                            value: ripplePulse
-                        )
+                    LiquidGlassSweepSheen()
+                    LiquidGlassRippleWave()
                 }
                 .allowsHitTesting(false)
             }
         }
         .disabled(disabled)
-        .onAppear {
-            ripplePulse = false
-            DispatchQueue.main.async {
-                ripplePulse = shouldAnimateRipple
+    }
+}
+
+/// Repeating liquid-glass highlight sweep.
+private struct LiquidGlassSweepSheen: View {
+    @State private var sweepProgress: CGFloat = -0.8
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Capsule()
+                    .fill(LinearGradient(
+                        colors: [Color.white.opacity(0.14), Color.white.opacity(0.015)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ))
+
+                Capsule()
+                    .strokeBorder(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.82), Color.white.opacity(0.28), Color.white.opacity(0.74)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        ),
+                        lineWidth: 1.2
+                    )
+
+                Capsule()
+                    .fill(LinearGradient(
+                        stops: [
+                            .init(color: .clear, location: 0),
+                            .init(color: Color.white.opacity(0.08), location: 0.28),
+                            .init(color: Color.white.opacity(0.78), location: 0.48),
+                            .init(color: Color(red: 0.77, green: 0.94, blue: 1).opacity(0.56), location: 0.54),
+                            .init(color: .clear, location: 0.78),
+                            .init(color: .clear, location: 1)
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    ))
+                    .frame(width: max(geometry.size.width * 0.62, 1))
+                    .blur(radius: 7)
+                    .rotationEffect(.degrees(-8))
+                    .offset(x: sweepProgress * geometry.size.width)
+                    .mask(Capsule())
+            }
+            .onAppear {
+                withAnimation(.linear(duration: 1.2).repeatForever(autoreverses: false)) {
+                    sweepProgress = 0.8
+                }
             }
         }
-        .relocOnChange(of: shouldAnimateRipple) { active in
-            ripplePulse = false
-            guard active else { return }
+        .allowsHitTesting(false)
+    }
+}
+
+/// Red ripple that expands 12.5 points per side and repeats while positioning is active.
+private struct LiquidGlassRippleWave: View {
+    @State private var expanded = false
+
+    var body: some View {
+        GeometryReader { geometry in
+            Capsule()
+                .stroke(
+                    LinearGradient(
+                        colors: [
+                            Color(red: 1, green: 0.34, blue: 0.36).opacity(0.88),
+                            MGRelocTheme.crimson.opacity(0.72),
+                            Color(red: 0.76, green: 0.16, blue: 0.20).opacity(0.82)
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    ),
+                    lineWidth: 1.5
+                )
+                .frame(width: geometry.size.width, height: geometry.size.height)
+                .scaleEffect(
+                    x: expanded ? 1 + 25 / max(geometry.size.width, 1) : 1,
+                    y: expanded ? 1 + 25 / max(geometry.size.height, 1) : 1
+                )
+                .opacity(expanded ? 0 : 0.54)
+                .shadow(color: MGRelocTheme.crimson.opacity(expanded ? 0 : 0.38), radius: 9)
+                .animation(.easeOut(duration: 1.2).repeatForever(autoreverses: false), value: expanded)
+        }
+        .allowsHitTesting(false)
+        .onAppear {
             DispatchQueue.main.async {
-                ripplePulse = active
+                expanded = true
             }
         }
     }
@@ -227,7 +264,7 @@ struct PulsingStatusDot: View {
                     .fill(color.opacity(0.35))
                     .frame(width: 15, height: 15)
                     .scaleEffect(pulse ? 1.35 : 0.75)
-                    .opacity(pulse ? 0.0 : 0.85)
+                    .opacity(pulse ? 0 : 0.85)
                     .animation(.easeOut(duration: 1.25).repeatForever(autoreverses: false), value: pulse)
             }
             Circle()
