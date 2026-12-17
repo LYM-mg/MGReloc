@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="docs/icon.png" alt="شعار MGReloc" width="96" height="96" />
-  <h1>MGReloc</h1>
+  <img src="https://github.com/user-attachments/assets/fc89cffe-fba5-4d04-a0a4-d17695f214b8" alt="شعار MGReloc" width="100" height="100" />
   <p><strong>أداة محاكاة تحديد الموقع عبر إكسسوار افتراضي أصيل لـ iPhone و iPad</strong></p>
   <p>
     مبنية بـ Swift و Objective-C · تدعم العربية والإنجليزية والصينية المبسطة والتقليدية واليابانية والكورية · تحقن الموقع عبر إكسسوار افتراضي أصيل
@@ -37,17 +36,17 @@
 
 ## أين يمكن تنزيل التطبيق
 
-يُستضاف MGReloc على GitHub. لتنزيل النسخة الجاهزة `MGReloc.ipa` (بحجم يقارب 4.7 ميجابايت)، انتقل إلى صفحة الإصدارات؛ لا حاجة إلى بناء التطبيق بنفسك.
+يُستضاف MGReloc على GitHub. لتنزيل النسخة الجاهزة `MGReloc.ipa` (بحجم يقارب 6 ميجابايت)، انتقل إلى صفحة الإصدارات؛ لا حاجة إلى بناء التطبيق بنفسك.
 
 - صفحة المشروع: https://github.com/LYM-mg/MGReloc
-- الإصدارات: https://github.com/LYM-mg/MGReloc/releases
+- الإصدارات (أحدث إصدار: 1.0.5): https://github.com/LYM-mg/MGReloc/releases
 
 ---
 
 ## دليل التثبيت
 
 <div align="center">
-  <img src="docs/howtoinstall.png" alt="دليل تثبيت MGReloc" width="610" height="610" />
+  <img src="https://github.com/user-attachments/assets/f4204540-2f19-4fc0-b731-34fc6279f003" alt="دليل تثبيت MGReloc" width="610" height="610" />
 </div>
 
 شروحات مرجعية:

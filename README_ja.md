@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="docs/icon.png" alt="MGReloc Icon" width="96" height="96" />
-  <h1>MGReloc</h1>
+  <img src="https://github.com/user-attachments/assets/fc89cffe-fba5-4d04-a0a4-d17695f214b8" alt="MGReloc Icon" width="100" height="100" />
   <p><strong>iPhone・iPad 向けオンデバイス仮想アクセサリ位置情報シミュレーター</strong></p>
   <p>
     Swift・Objective-C 製 · 6言語対応（日本語・英語・簡体字中国語・繁体字中国語・韓国語・アラビア語） · オンデバイス仮想アクセサリによるアクセサリ級 GPS 注入
@@ -37,17 +36,17 @@
 
 ## ダウンロード先
 
-MGReloc は GitHub で公開しています。自分でビルドする必要はありません。Releases ページから、インストール用の `MGReloc.ipa`（約 4.7 MB）をダウンロードしてください。
+MGReloc は GitHub で公開しています。自分でビルドする必要はありません。Releases ページから、インストール用の `MGReloc.ipa`（約 6 MB）をダウンロードしてください。
 
 - プロジェクトページ：https://github.com/LYM-mg/MGReloc
-- リリース：https://github.com/LYM-mg/MGReloc/releases
+- リリース（最新バージョン：1.0.5）：https://github.com/LYM-mg/MGReloc/releases
 
 ---
 
 ## インストールガイド
 
 <div align="center">
-  <img src="docs/howtoinstall.png" alt="MGReloc インストールガイド" width="610" height="610" />
+  <img src="https://github.com/user-attachments/assets/f4204540-2f19-4fc0-b731-34fc6279f003" alt="MGReloc インストールガイド" width="610" height="610" />
 </div>
 
 参考チュートリアル：

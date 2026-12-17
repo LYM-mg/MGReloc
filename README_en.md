@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="docs/icon.png" alt="MGReloc Icon" width="96" height="96" />
-  <h1>MGReloc</h1>
+  <img src="https://github.com/user-attachments/assets/fc89cffe-fba5-4d04-a0a4-d17695f214b8" alt="MGReloc Icon" width="100" height="100" />
   <p><strong>On-Device Virtual Accessory GPS Location Simulator for iPhone &amp; iPad</strong></p>
   <p>
     Built with Swift &amp; Objective-C · 6 Languages (English, Simplified/Traditional Chinese, Japanese, Korean, Arabic) · Accessory-Level Location Injection via Native Virtual Accessory
@@ -37,17 +36,17 @@
 
 ## Where to Download
 
-MGReloc is hosted on GitHub. Download the ready-to-install `MGReloc.ipa` (about 4.7 MB) from the Releases page; there is no need to build it yourself.
+MGReloc is hosted on GitHub. Download the ready-to-install `MGReloc.ipa` (about 6 MB) from the Releases page; there is no need to build it yourself.
 
 - Project page: https://github.com/LYM-mg/MGReloc
-- Releases: https://github.com/LYM-mg/MGReloc/releases
+- Releases (latest version: 1.0.5): https://github.com/LYM-mg/MGReloc/releases
 
 ---
 
 ## Installation Guide
 
 <div align="center">
-  <img src="docs/howtoinstall.png" alt="MGReloc installation guide" width="610" height="610" />
+  <img src="https://github.com/user-attachments/assets/f4204540-2f19-4fc0-b731-34fc6279f003" alt="MGReloc installation guide" width="610" height="610" />
 </div>
 
 Reference tutorials:
