@@ -39,7 +39,7 @@
 
 项目在 GitHub 上，仓库和发布页在下面。装的话去 Releases 拿现成的 MGReloc.ipa，约 6 MB，不用自己编译。
   - 项目地址：https://github.com/LYM-mg/MGReloc
-  - 发布页（最新版本：1.0.5）：https://github.com/LYM-mg/MGReloc/releases
+  - 发布页（最新版本：1.0.6）：https://github.com/LYM-mg/MGReloc/releases
 
 ---
 

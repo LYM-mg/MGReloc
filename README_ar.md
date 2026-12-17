@@ -39,7 +39,7 @@
 يُستضاف MGReloc على GitHub. لتنزيل النسخة الجاهزة `MGReloc.ipa` (بحجم يقارب 6 ميجابايت)، انتقل إلى صفحة الإصدارات؛ لا حاجة إلى بناء التطبيق بنفسك.
 
 - صفحة المشروع: https://github.com/LYM-mg/MGReloc
-- الإصدارات (أحدث إصدار: 1.0.5): https://github.com/LYM-mg/MGReloc/releases
+- الإصدارات (أحدث إصدار: 1.0.6): https://github.com/LYM-mg/MGReloc/releases
 
 ---
 

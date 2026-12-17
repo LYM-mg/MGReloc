@@ -39,7 +39,7 @@
 MGReloc is hosted on GitHub. Download the ready-to-install `MGReloc.ipa` (about 6 MB) from the Releases page; there is no need to build it yourself.
 
 - Project page: https://github.com/LYM-mg/MGReloc
-- Releases (latest version: 1.0.5): https://github.com/LYM-mg/MGReloc/releases
+- Releases (latest version: 1.0.6): https://github.com/LYM-mg/MGReloc/releases
 
 ---
 

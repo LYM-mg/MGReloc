@@ -39,7 +39,7 @@
 MGReloc は GitHub で公開しています。自分でビルドする必要はありません。Releases ページから、インストール用の `MGReloc.ipa`（約 6 MB）をダウンロードしてください。
 
 - プロジェクトページ：https://github.com/LYM-mg/MGReloc
-- リリース（最新バージョン：1.0.5）：https://github.com/LYM-mg/MGReloc/releases
+- リリース（最新バージョン：1.0.6）：https://github.com/LYM-mg/MGReloc/releases
 
 ---
 
