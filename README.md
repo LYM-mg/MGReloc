@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="docs/icon.png" alt="MGReloc Icon" width="96" height="96" />
-  <h1>MGReloc</h1>
+  <img width="100" height="100" alt="icon" src="https://github.com/user-attachments/assets/fc89cffe-fba5-4d04-a0a4-d17695f214b8" />
   <p><strong>面向 iPhone 与 iPad 的本机虚拟外设定位模拟工具</strong></p>
   <p>
     基于 Swift 与 Objective-C 构建 · 支持简体中文、繁體中文、英文、日文、韩文与阿拉伯文 · 通过本机虚拟外设实现外设级定位注入
@@ -46,7 +45,7 @@
 
 ## 怎么装
 <div align="center">
-  <img src="docs/howtoinstall.png" alt="MGReloc Icon" width="610" height="610" />
+  <img width="610" height="610" alt="image" src="https://github.com/user-attachments/assets/f4204540-2f19-4fc0-b731-34fc6279f003" />
 </div>
 
 
